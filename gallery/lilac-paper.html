@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -32,13 +32,11 @@
   background: radial-gradient(ellipse farthest-corner at 50% 50%, #f4fce3 0%, #c0eb75 100%);
   background: radial-gradient(ellipse farthest-corner at 50% 50% in oklch, #f4fce3 0%, #c0eb75 100%);
 }
-.coral-reef {
-  background: linear-gradient(45deg, #ff8a70 0%, #ff96a7 50%, #ffa8d5 100%);
-  background: linear-gradient(45deg in oklch, #ff8a70 0%, #ffa8d5 100%);
+.sherbet-stripes {
+  background: repeating-linear-gradient(45deg, #ffe3ec 0%, #ffe3ec 5%, #ffd0b5 5%, #ffd0b5 10%);
 }
-.sea-glass {
-  background: linear-gradient(110deg, #7be3d0 0%, #b0efeb 25%, #e3fafc 50%, #b1e4fa 75%, #91c8ff 100%);
-  background: linear-gradient(110deg in oklch, #7be3d0 0%, #e3fafc 50%, #91c8ff 100%);
+.pool-party {
+  background: radial-gradient(ellipse 60% 60% at 90% 10%, #ff9580 0%, rgb(255 149 128 / 84.4%) 25%, rgb(255 149 128 / 50%) 50%, rgb(255 149 128 / 15.6%) 75%, rgb(255 149 128 / 0%) 100%), radial-gradient(ellipse 60% 60% at 10% 95%, #ffe45c 0%, rgb(255 228 92 / 84.4%) 25%, rgb(255 228 92 / 50%) 50%, rgb(255 228 92 / 15.6%) 75%, rgb(255 228 92 / 0%) 100%), radial-gradient(ellipse 60% 60% at 12% 8%, #8fb8ff 0%, rgb(143 184 255 / 84.4%) 25%, rgb(143 184 255 / 50%) 50%, rgb(143 184 255 / 15.6%) 75%, rgb(143 184 255 / 0%) 100%), radial-gradient(ellipse 55% 55% at 92% 95%, #ffb3e1 0%, rgb(255 179 225 / 84.4%) 25%, rgb(255 179 225 / 50%) 50%, rgb(255 179 225 / 15.6%) 75%, rgb(255 179 225 / 0%) 100%), #5fdcec;
 }
 </style>
 </head>
@@ -51,30 +49,38 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Lilac paper</span></li></ol></nav>
-<h1>Lilac paper</h1>
+<div class="wash lilac-paper" style="--on:#000000">
+<h1 style="--n:11">Lilac paper</h1>
 <p class="lead">A faint wash for cards and page backgrounds.</p>
-<div class="chip big"><div class="lilac-paper"></div></div>
-<p><a class="cta" href="../#use-lilac-paper">Open in the studio</a></p>
+<div class="row"><a class="cta" href="../#use-lilac-paper">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Lilac paper</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Lilac paper"><code>.lilac-paper {
+<pre tabindex="0" role="region" aria-label="CSS for Lilac paper"><code id="css">.lilac-paper {
   background: linear-gradient(150deg, #f3e8ff 0%, #e0e7ff 50%, #ffe9f3 100%);
   background: linear-gradient(150deg in oklch, #f3e8ff 0%, #e0e7ff 50%, #ffe9f3 100%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#f3e8ff"></i><span><code>#f3e8ff</code> at 0%</span></li>
-<li><i style="background:#e0e7ff"></i><span><code>#e0e7ff</code> at 50%</span></li>
-<li><i style="background:#ffe9f3"></i><span><code>#ffe9f3</code> at 100%</span></li></ul>
+<ul class="facts"><li style="--c:#f3e8ff;--t:#000"><code>#f3e8ff</code><br>at 0%</li>
+<li style="--c:#e0e7ff;--t:#000"><code>#e0e7ff</code><br>at 50%</li>
+<li style="--c:#ffe9f3;--t:#000"><code>#ffe9f3</code><br>at 100%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>1.1 to 1</strong> for white text and <strong>17.0 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
-<h2>More for black text</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="pistachio"></div></div><h3><a href="pistachio.html">Pistachio</a></h3></li>
-<li><div class="chip"><div class="coral-reef"></div></div><h3><a href="coral-reef.html">Coral reef</a></h3></li>
-<li><div class="chip"><div class="sea-glass"></div></div><h3><a href="sea-glass.html">Sea glass</a></h3></li>
-</ul>
+<div class="scores"><p><b>1.1</b> to 1 for white text</p><p><b>17.0</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for black text</h2></div>
+<ul class="mosaic">
+<li class="pistachio" style="grid-column:span 4;--on:#000000"><h3><a href="pistachio.html">Pistachio</a></h3>
+<p>Soft greens with a light center.</p></li>
+<li class="sherbet-stripes" style="grid-column:span 4;--on:#000000"><h3><a href="sherbet-stripes.html">Sherbet stripes</a></h3>
+<p>Repeating diagonal stripes with hard edges.</p></li>
+<li class="pool-party" style="grid-column:span 4;--on:#000000"><h3><a href="pool-party.html">Pool party</a></h3>
+<p>Turquoise water, hot coral and lemon.</p></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -88,5 +94,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

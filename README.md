@@ -4,24 +4,26 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-1a1a1a)](LICENSE)
 [![Gallery: CC BY 4.0](https://img.shields.io/badge/gallery-CC%20BY%204.0-1a1a1a)](LICENSE-CONTENT)
 
-Design gradients and export CSS, with a check that text on them stays readable.
+Design linear, radial, conic and mesh gradients, and copy CSS that keeps text on them readable.
 
 **[Open Gradient Studio](https://jdc724.github.io/gradient-studio/)** · [Browse the gallery](https://jdc724.github.io/gradient-studio/gallery/) · [Guide](https://jdc724.github.io/gradient-studio/guide/)
 
-[![The studio. A berry red to violet gradient fills the left side, above its color bar and CSS. Controls for shape and colors are on the right.](assets/img/screenshot-studio.png)](https://jdc724.github.io/gradient-studio/)
+[![The studio. A soft turquoise, coral, yellow and pink gradient fills the screen behind its name, Pool party, in huge letters. Its colors are handles that can be dragged, with settings on the right.](assets/img/screenshot-studio.png)](https://jdc724.github.io/gradient-studio/)
 
 ## What it does
 
-- **Makes every CSS gradient shape.** Linear, radial and conic, with up to 12 colors, opacity, hard edges and repeats.
-- **Keeps colors vivid.** Blend in OKLCH, OKLab or sRGB, and take the short or long way around the color wheel.
-- **Checks text contrast.** See the lowest contrast anywhere on the gradient and where text fails, then adjust the colors until it passes.
-- **Writes clean CSS.** Copy or download a class, a custom property or the value, with a close match for older browsers.
+- **Puts you inside the gradient.** It fills the screen, and you drag its colors right on it.
+- **Mixes meshes.** Melt soft spots of color together, or make linear, radial and conic gradients with up to 12 colors.
+- **Checks text contrast.** See the lowest contrast anywhere and stripes where text fails, then adjust the colors until it passes.
+- **Works inside text, too.** Fill words with a gradient and check them against the page color.
+- **Moves, politely.** Add a slow drift or turn that stays still for anyone who asks for less motion.
+- **Writes clean CSS.** Copy a class, a custom property or the value, with a close match for older browsers. Or download a PNG up to 4K.
 - **Opens CSS you already have.** Paste a gradient to edit it.
 - **Keeps your work private.** There are no accounts or analytics, and gradients stay in the browser.
 
 | Text contrast | Gallery |
 | --- | --- |
-| ![A sunset gradient with black text. A striped line under the color bar marks where the text is too faint, and a button offers to adjust the colors.](assets/img/screenshot-contrast.png) | ![The gallery, with gradients sorted by the text color that stays readable on them](assets/img/screenshot-gallery.png) |
+| ![A sunset gradient with black text. Stripes cover the dark half, where the text is too faint, and a button offers to adjust the colors.](assets/img/screenshot-contrast.png) | ![The gallery, with large gradients edge to edge, each with its name in heavy type](assets/img/screenshot-gallery.png) |
 
 ## Use it
 
@@ -58,7 +60,7 @@ npm test           # features, color accuracy and accessibility, in a real brows
 
 ```text
 index.html             The app
-assets/js/gradient.js  Color math, CSS writing and reading, contrast checks
+assets/js/gradient.js  Color math, CSS writing and reading, contrast checks, pixels
 assets/js/data.js      Gallery gradients
 assets/js/app.js       The studio and saved gradients
 scripts/guide.mjs      Guide
@@ -67,11 +69,11 @@ scripts/               Build, checks and tests
 site.json              Site address and last-updated date
 ```
 
-`npm run validate` writes 2,000 made-up gradients as CSS and reads them back. It also fails if a gallery gradient doesn't reach 4.5 to 1 with its text color. `npm test` compares the contrast math with the colors Chromium paints.
+`npm run validate` writes 2,000 made-up gradients as CSS and reads them back. It also fails if a gallery gradient doesn't reach 4.5 to 1 with its text color. `npm test` compares the contrast math and the PNG export with what Chromium paints.
 
 ## Accessibility
 
-The target is WCAG 2.1 AA. Everything that can be done by dragging can also be done with form controls and a keyboard. Every change is tested with [axe-core](https://github.com/dequelabs/axe-core) at desktop and phone widths, in light and dark themes. Automated tests can't find every barrier, so please [report any you meet](https://github.com/jdc724/gradient-studio/issues/new/choose).
+The target is WCAG 2.1 AA. Everything that can be done by dragging can also be done with form controls and a keyboard. Motion can be paused, and never starts for people who ask for less of it. Every change is tested with [axe-core](https://github.com/dequelabs/axe-core) at desktop and phone widths, in light and dark themes. Automated tests can't find every barrier, so please [report any you meet](https://github.com/jdc724/gradient-studio/issues/new/choose).
 
 The sample text on the preview can be hard to read on purpose, because it shows how a gradient performs. The same result is always given in words beside it.
 
@@ -87,4 +89,4 @@ Corrections and new gradients are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md
 
 Code is under the [MIT License](LICENSE). Gallery and guide content, meaning `assets/js/data.js`, `scripts/guide.mjs` and the pages generated from them, is under [CC BY 4.0](LICENSE-CONTENT). To credit it: "Gradient Studio by jdc724, CC BY 4.0", with a link to this repository. CSS you make in the studio is yours.
 
-The OKLab color space is by [Björn Ottosson](https://bottosson.github.io/posts/oklab/). The typeface is [Public Sans](https://public-sans.digital.gov/) (SIL Open Font License). The photo of John Corbin isn't covered by either license.
+The OKLab color space is by [Björn Ottosson](https://bottosson.github.io/posts/oklab/). The typefaces are [Anybody](https://github.com/Etcetera-Type-Co/Anybody) and [Public Sans](https://public-sans.digital.gov/) (SIL Open Font License). The photo of John Corbin isn't covered by either license.

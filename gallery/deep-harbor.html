@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -32,13 +32,13 @@
   background: linear-gradient(120deg, #a61e4d 0%, #902792 50%, #7c31af 75%, #5f3dc4 100%);
   background: linear-gradient(120deg in oklch, #a61e4d 0%, #5f3dc4 100%);
 }
-.pine-shade {
-  background: linear-gradient(160deg, #2b6b3f 0%, #0d4b3c 50%, #0d2b2a 100%);
-  background: linear-gradient(160deg in oklch, #2b6b3f 0%, #0d2b2a 100%);
+.night-train {
+  background: linear-gradient(100deg, #364fc7 0%, #1b1b4b 55%, #4a287a 77.5%, #862e9c 100%);
+  background: linear-gradient(100deg in oklch, #364fc7 0%, #1b1b4b 55%, #862e9c 100%);
 }
-.banked-fire {
-  background: radial-gradient(circle farthest-corner at 15% 100%, #b83a0a 0%, #7a1f12 40%, #24100c 100%);
-  background: radial-gradient(circle farthest-corner at 15% 100% in oklch, #b83a0a 0%, #7a1f12 40%, #24100c 100%);
+.oxblood-fold {
+  background: conic-gradient(from 210deg at 50% 50%, #7d1128 0%, #4a0d1d 30%, #9b2335 60%, #7d1128 100%);
+  background: conic-gradient(from 210deg at 50% 50% in oklch, #7d1128 0%, #4a0d1d 30%, #9b2335 60%, #7d1128 100%);
 }
 </style>
 </head>
@@ -51,30 +51,38 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Deep harbor</span></li></ol></nav>
-<h1>Deep harbor</h1>
+<div class="wash deep-harbor" style="--on:#ffffff">
+<h1 style="--n:11">Deep harbor</h1>
 <p class="lead">Blue-green water that darkens toward the bottom.</p>
-<div class="chip big"><div class="deep-harbor"></div></div>
-<p><a class="cta" href="../#use-deep-harbor">Open in the studio</a></p>
+<div class="row"><a class="cta" href="../#use-deep-harbor">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Deep harbor</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Deep harbor"><code>.deep-harbor {
+<pre tabindex="0" role="region" aria-label="CSS for Deep harbor"><code id="css">.deep-harbor {
   background: linear-gradient(180deg, #0b7285 0%, #0a4d68 50%, #071e3d 100%);
   background: linear-gradient(180deg in oklch, #0b7285 0%, #0a4d68 50%, #071e3d 100%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#0b7285"></i><span><code>#0b7285</code> at 0%</span></li>
-<li><i style="background:#0a4d68"></i><span><code>#0a4d68</code> at 50%</span></li>
-<li><i style="background:#071e3d"></i><span><code>#071e3d</code> at 100%</span></li></ul>
+<ul class="facts"><li style="--c:#0b7285;--t:#fff"><code>#0b7285</code><br>at 0%</li>
+<li style="--c:#0a4d68;--t:#fff"><code>#0a4d68</code><br>at 50%</li>
+<li style="--c:#071e3d;--t:#fff"><code>#071e3d</code><br>at 100%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>5.5 to 1</strong> for white text and <strong>1.2 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
-<h2>More for white text</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="mulberry"></div></div><h3><a href="mulberry.html">Mulberry</a></h3></li>
-<li><div class="chip"><div class="pine-shade"></div></div><h3><a href="pine-shade.html">Pine shade</a></h3></li>
-<li><div class="chip"><div class="banked-fire"></div></div><h3><a href="banked-fire.html">Banked fire</a></h3></li>
-</ul>
+<div class="scores"><p><b>5.5</b> to 1 for white text</p><p><b>1.2</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for white text</h2></div>
+<ul class="mosaic">
+<li class="mulberry" style="grid-column:span 4;--on:#ffffff"><h3><a href="mulberry.html">Mulberry</a></h3>
+<p>Berry red into violet, with no gray in the middle.</p></li>
+<li class="night-train" style="grid-column:span 4;--on:#ffffff"><h3><a href="night-train.html">Night train</a></h3>
+<p>Indigo and plum, darkest where the two meet.</p></li>
+<li class="oxblood-fold" style="grid-column:span 4;--on:#ffffff"><h3><a href="oxblood-fold.html">Oxblood fold</a></h3>
+<p>A slow turn through dark reds, like folded cloth.</p></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -88,5 +96,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

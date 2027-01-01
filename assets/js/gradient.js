@@ -72,38 +72,65 @@ export const DEFAULTS = {
   repeat: false,
   space: 'oklch',
   hue: 'shorter',
+  base: '#ffffff', // the color under a mesh
+  use: 'background',
+  motion: 'none',
+  seconds: 12,
 };
-export const TYPES = ['linear', 'radial', 'conic'];
+// "mesh" is soft spots of color over a base. Each spot is a stop that also has a place and a reach.
+export const TYPES = ['linear', 'radial', 'conic', 'mesh'];
 export const SHAPES = ['circle', 'ellipse'];
 export const SIZES = ['farthest-corner', 'farthest-side', 'closest-corner', 'closest-side'];
 export const SPACES = ['oklch', 'oklab', 'srgb'];
 export const HUES = ['shorter', 'longer'];
+export const USES = ['background', 'text'];
+export const MOTIONS = ['none', 'drift', 'turn'];
+const CHOICES = {
+  type: TYPES,
+  shape: SHAPES,
+  size: SIZES,
+  space: SPACES,
+  hue: HUES,
+  use: USES,
+  motion: MOTIONS,
+};
+const RANGES = { angle: [0, 360], x: [0, 100], y: [0, 100], seconds: [3, 120] };
+const SPOTS = [
+  [15, 20, 75],
+  [85, 15, 70],
+  [75, 85, 75],
+  [15, 90, 65],
+  [50, 50, 50],
+  [50, 5, 50],
+];
 
+const isHex = (v) => /^#[0-9a-f]{6}$/.test(v);
 const isNumber = (n, low, high) => typeof n === 'number' && n >= low && n <= high;
 // Returns a clean copy, or null if the value is not a gradient. Used for anything read from storage or a link.
 export function clean(g) {
   if (!g || !Array.isArray(g.stops) || g.stops.length < 2 || g.stops.length > MAX_STOPS) return null;
-  const stops = g.stops.map((s) => ({
-    color: String(s?.color).toLowerCase(),
-    alpha: s?.alpha ?? 100,
-    at: s?.at,
-  }));
-  if (
-    !stops.every((s) => /^#[0-9a-f]{6}$/.test(s.color) && isNumber(s.alpha, 0, 100) && isNumber(s.at, 0, 100))
-  )
-    return null;
   const out = { ...DEFAULTS };
   for (const key of Object.keys(DEFAULTS)) if (g[key] !== undefined) out[key] = g[key];
+  out.repeat = !!out.repeat;
+  out.base = String(out.base).toLowerCase();
+  const stops = g.stops.map((s, i) => {
+    const stop = { color: String(s?.color).toLowerCase(), alpha: s?.alpha ?? 100, at: s?.at };
+    if (out.type !== 'mesh' && s?.x === undefined) return stop;
+    const [x, y, r] = SPOTS[i % SPOTS.length];
+    return { ...stop, x: s?.x ?? x, y: s?.y ?? y, r: s?.r ?? r };
+  });
   const valid =
-    TYPES.includes(out.type) &&
-    SHAPES.includes(out.shape) &&
-    SIZES.includes(out.size) &&
-    SPACES.includes(out.space) &&
-    HUES.includes(out.hue) &&
-    isNumber(out.angle, 0, 360) &&
-    isNumber(out.x, 0, 100) &&
-    isNumber(out.y, 0, 100);
-  return valid ? { ...out, repeat: !!out.repeat, stops: inOrder(stops) } : null;
+    isHex(out.base) &&
+    Object.entries(CHOICES).every(([k, options]) => options.includes(out[k])) &&
+    Object.entries(RANGES).every(([k, range]) => isNumber(out[k], ...range)) &&
+    stops.every(
+      (s) =>
+        isHex(s.color) &&
+        isNumber(s.alpha, 0, 100) &&
+        isNumber(s.at, 0, 100) &&
+        (s.x === undefined || (isNumber(s.x, 0, 100) && isNumber(s.y, 0, 100) && isNumber(s.r, 5, 150))),
+    );
+  return valid ? { ...out, stops: out.type === 'mesh' ? stops : inOrder(stops) } : null;
 }
 export const inOrder = (stops) => [...stops].sort((a, b) => a.at - b.at);
 
@@ -149,21 +176,36 @@ const stopCss = ({ color, alpha, at }) => {
           .join(' ')} / ${round(alpha, 1)}%)`;
   return `${value} ${round(at, 2)}%`;
 };
-export function toCss(g, { space = g.space, stops = g.stops } = {}) {
+const rgba = (color, alpha) => stopCss({ color, alpha, at: 0 }).replace(/ 0%$/, '');
+// How a spot fades, from its center to its edge. An eased fade has no visible tip or rim.
+const FADE = [1, 0.844, 0.5, 0.156, 0];
+const spotCss = (s) =>
+  `radial-gradient(ellipse ${round(s.r)}% ${round(s.r)}% at ${round(s.x)}% ${round(s.y)}%, ${FADE.map(
+    (f, i) => `${rgba(s.color, s.alpha * f)} ${i * 25}%`,
+  ).join(', ')})`;
+
+export function toCss(g, { space = g.space, stops = g.stops, angle } = {}) {
+  if (g.type === 'mesh') return [...stops.map(spotCss), g.base].join(', ');
   const place = `at ${round(g.x)}% ${round(g.y)}%`;
+  const turn = angle ?? `${round(g.angle)}deg`;
   const shape = {
-    linear: `${round(g.angle)}deg`,
+    linear: turn,
     radial: `${g.shape} ${g.size} ${place}`,
-    conic: `from ${round(g.angle)}deg ${place}`,
+    conic: `from ${turn} ${place}`,
   }[g.type];
   const method =
     space === 'srgb' ? '' : ` in ${space}${space === 'oklch' && g.hue === 'longer' ? ' longer hue' : ''}`;
   return `${g.repeat ? 'repeating-' : ''}${g.type}-gradient(${shape}${method}, ${inOrder(stops).map(stopCss).join(', ')})`;
 }
+// A mesh fades each color into itself, so it looks the same in every browser.
+export const needsFallback = (g) => g.type !== 'mesh' && g.space !== 'srgb';
+// Only linear and conic gradients have an angle to turn.
+export const motionOf = (g) =>
+  g.motion === 'turn' && !['linear', 'conic'].includes(g.type) ? 'drift' : g.motion;
 // The same picture for browsers that can only blend in sRGB. Stops are added only where the real path
 // bends away from a straight sRGB blend, so simple gradients stay short.
 export function toFallbackCss(g) {
-  if (g.space === 'srgb') return toCss(g);
+  if (!needsFallback(g)) return toCss(g);
   const stops = inOrder(g.stops);
   const flat = { ...g, space: 'srgb' };
   const over = ([r, gr, b, a]) => [r * a, gr * a, b * a, a];
@@ -201,9 +243,44 @@ export const slug = (text) =>
 // A name that is safe as a class or custom property. Class names can't start with a digit.
 export const cssName = (text) => slug(text).replace(/^(?=\d)/, 'g-') || 'gradient';
 
+// Motion only runs where the visitor hasn't asked for less of it. Everyone else gets the still gradient.
+function motionCss(g, id) {
+  const kind = motionOf(g);
+  const seconds = `${round(g.seconds, 1)}s`;
+  if (kind === 'drift')
+    return `
+@keyframes ${id}-drift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .${id} {
+    background-size: 200% 200%;
+    animation: ${id}-drift ${seconds} ease-in-out infinite alternate;
+  }
+}`;
+  const start = round(g.angle);
+  return `
+@property --${id}-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: ${start}deg;
+}
+@keyframes ${id}-turn {
+  to { --${id}-angle: ${round(start + 360)}deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background: linear-gradient(${g.space === 'srgb' ? '' : 'in oklch, '}red, blue)) {
+    .${id} {
+      background-image: ${toCss(g, { angle: `var(--${id}-angle)` })};
+      animation: ${id}-turn ${seconds} linear infinite;
+    }
+  }
+}`;
+}
 export function exportCss(g, { name = '', format = 'class', fallback = true } = {}) {
   const id = cssName(name);
-  const both = fallback && g.space !== 'srgb';
+  const both = fallback && needsFallback(g);
   const main = toCss(g);
   if (format === 'value') return main;
   if (format === 'variable')
@@ -211,7 +288,12 @@ export function exportCss(g, { name = '', format = 'class', fallback = true } = 
     return both
       ? `:root {\n  --${id}: ${toFallbackCss(g)};\n}\n@supports (background: linear-gradient(in oklch, red, blue)) {\n  :root {\n    --${id}: ${main};\n  }\n}`
       : `:root {\n  --${id}: ${main};\n}`;
-  return `.${id} {\n${both ? `  background: ${toFallbackCss(g)};\n` : ''}  background: ${main};\n}`;
+  const text =
+    g.use === 'text'
+      ? '\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;'
+      : '';
+  const rule = `.${id} {\n${both ? `  background: ${toFallbackCss(g)};\n` : ''}  background: ${main};${text}\n}`;
+  return motionOf(g) === 'none' ? rule : rule + motionCss(g, id);
 }
 
 /* ---------- reading CSS ---------- */
@@ -325,16 +407,36 @@ function readSetup(text, g) {
     else fail('Fixed sizes such as “200px” are not supported. Use a size such as farthest-corner.');
   }
 }
+// A mesh is a list of soft round layers over a plain color, as toCss writes it.
+function readMesh(part, resolve) {
+  const layers = splitTop(part.replace(/^[^(]*?:/, ''));
+  const base = readColor(layers.pop() ?? '', resolve);
+  if (!base || base.alpha < 100 || layers.length < 2 || layers.length > MAX_STOPS) return null;
+  const stops = [];
+  for (const layer of layers) {
+    const m = /^radial-gradient\(\s*ellipse ([\d.]+)% \1% at ([\d.]+)% ([\d.]+)%\s*,(.*)\)$/is.exec(layer);
+    const colors = m && splitTop(m[4]);
+    if (colors?.length !== FADE.length) return null;
+    const color = readColor(colors[0].replace(/\s+0%$/, ''), resolve);
+    if (!color) return null;
+    stops.push({ ...color, at: 0, x: +m[2], y: +m[3], r: +m[1] });
+  }
+  stops.forEach((s, i) => (s.at = round((i / (stops.length - 1)) * 100)));
+  return { ...DEFAULTS, type: 'mesh', base: base.color, stops };
+}
 // Reads the last declaration that holds a gradient, which is the one a browser would use. Throws a plain-language Error.
 export function readCss(css, resolve) {
   const text = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const pattern = /(repeating-)?(linear|radial|conic)-gradient\(/i;
   const part = text
     .split(/[;{}]/)
-    .filter((p) => pattern.test(p) && !/@supports/i.test(p))
+    // Skips @supports tests, and the moving copy of a gradient, whose angle is a variable.
+    .filter((p) => pattern.test(p) && !/@supports|var\(/i.test(p))
     .at(-1);
   if (!part)
     fail('No gradient found. Paste CSS that includes linear-gradient, radial-gradient or conic-gradient.');
+  const mesh = readMesh(part, resolve);
+  if (mesh) return { gradient: mesh, layered: false };
   const m = pattern.exec(part);
   const start = m.index + m[0].length;
   let depth = 1;
@@ -404,12 +506,17 @@ export const toHash = (g, name = '') =>
   new URLSearchParams({
     ...(name && { name }),
     ...Object.fromEntries(
-      Object.entries(DEFAULTS)
-        .filter(([k, v]) => g[k] !== v)
-        .map(([k]) => [k, +g[k] || g[k]]),
+      Object.keys(DEFAULTS)
+        .filter((k) => g[k] !== DEFAULTS[k])
+        .map((k) => [k, k === 'repeat' ? 1 : String(g[k]).replace('#', '')]),
     ),
-    c: inOrder(g.stops)
-      .map((s) => `${s.color.slice(1)}-${round(s.at)}${s.alpha === 100 ? '' : `-${round(s.alpha, 1)}`}`)
+    c: (g.type === 'mesh' ? g.stops : inOrder(g.stops))
+      .map((s) => {
+        const parts = [s.color.slice(1), round(s.at)];
+        if (g.type === 'mesh') parts.push(round(s.alpha, 1), round(s.x), round(s.y), round(s.r));
+        else if (s.alpha !== 100) parts.push(round(s.alpha, 1));
+        return parts.join('-');
+      })
       .join('_'),
   }).toString();
 export function fromHash(hash) {
@@ -420,39 +527,158 @@ export function fromHash(hash) {
       .get('c')
       .split('_')
       .map((s) => {
-        const [color, at, alpha = 100] = s.split('-');
-        return { color: `#${color}`, at: parseFloat(at), alpha: +alpha };
+        const [color, at, alpha = 100, x, y, r] = s.split('-');
+        return { color: `#${color}`, at: parseFloat(at), alpha: +alpha, ...(r && { x: +x, y: +y, r: +r }) };
       }),
   };
   for (const k of Object.keys(DEFAULTS)) {
-    if (!p.has(k)) continue;
-    g[k] = ['angle', 'x', 'y'].includes(k)
-      ? parseFloat(p.get(k))
-      : k === 'repeat'
-        ? p.get(k) === 'true' || p.get(k) === '1'
-        : p.get(k);
+    const v = p.get(k);
+    if (v === null) continue;
+    g[k] = k in RANGES ? parseFloat(v) : k === 'repeat' ? /^(1|true)$/.test(v) : k === 'base' ? `#${v}` : v;
   }
   const gradient = clean(g);
   return gradient && { gradient, name: (p.get('name') ?? '').slice(0, 60) };
 }
 
+/* ---------- pixels ---------- */
+// Everything below works on a box of w by h, with px and py measured from its top left corner.
+
+// Where the 0% to 100% line of a linear gradient runs: its center, direction and length.
+export function lineOf(g, w, h) {
+  const a = (g.angle * Math.PI) / 180;
+  const [dx, dy] = [Math.sin(a), -Math.cos(a)];
+  return { dx, dy, length: Math.abs(w * dx) + Math.abs(h * dy) };
+}
+// How far 100% reaches from the center of a radial gradient, across and down.
+export function reachOf(g, w, h) {
+  const [cx, cy] = [(g.x / 100) * w, (g.y / 100) * h];
+  const pick = g.size.startsWith('closest') ? Math.min : Math.max;
+  const [sx, sy] = [pick(cx, w - cx), pick(cy, h - cy)];
+  const corner = g.size.endsWith('corner');
+  if (g.shape === 'ellipse') return [sx, sy].map((n) => Math.max(n * (corner ? Math.SQRT2 : 1), 1e-3));
+  const r = corner ? Math.hypot(sx, sy) : pick(sx, sy);
+  return [Math.max(r, 1e-3), Math.max(r, 1e-3)];
+}
+// Returns a function that gives the position, 0 to 1, of a pixel along the gradient.
+function positions(g, w, h) {
+  const [cx, cy] = [(g.x / 100) * w, (g.y / 100) * h];
+  let at;
+  if (g.type === 'linear') {
+    const { dx, dy, length } = lineOf(g, w, h);
+    at = (px, py) => ((px - w / 2) * dx + (py - h / 2) * dy) / length + 0.5;
+  } else if (g.type === 'radial') {
+    const [rx, ry] = reachOf(g, w, h);
+    at = (px, py) => Math.hypot((px - cx) / rx, (py - cy) / ry);
+  } else {
+    at = (px, py) => (((Math.atan2(px - cx, cy - py) / (2 * Math.PI) - g.angle / 360) % 1) + 1) % 1;
+  }
+  if (!g.repeat) return at;
+  const stops = inOrder(g.stops);
+  const first = stops[0].at / 100;
+  const span = stops.at(-1).at / 100 - first;
+  if (span < 1e-4) return () => 1;
+  return (px, py) => first + ((((at(px, py) - first) % span) + span) % span);
+}
+function fadeAt(d) {
+  if (d >= 1) return 0;
+  const i = Math.floor(d * 4);
+  return FADE[i] + (FADE[i + 1] - FADE[i]) * (d * 4 - i);
+}
+// The color of a mesh at u, v, each 0 to 1. It doesn't depend on the shape of the box.
+function meshColors(g) {
+  const base = hexToRgb(g.base);
+  const spots = g.stops.map((s) => ({
+    c: hexToRgb(s.color),
+    a: s.alpha / 100,
+    x: s.x / 100,
+    y: s.y / 100,
+    r: s.r / 100,
+  }));
+  spots.reverse(); // the first spot is on top, so it is painted last
+  return (u, v) => {
+    let [r, gr, b] = base;
+    for (const s of spots) {
+      const a = s.a * fadeAt(Math.hypot((u - s.x) / s.r, (v - s.y) / s.r));
+      if (!a) continue;
+      r += (s.c[0] - r) * a;
+      gr += (s.c[1] - gr) * a;
+      b += (s.c[2] - b) * a;
+    }
+    return [r, gr, b, 1];
+  };
+}
+// Calls paint(index, [r, g, b, alpha]) for every pixel.
+function eachPixel(g, w, h, paint) {
+  if (g.type === 'mesh') {
+    const color = meshColors(g);
+    for (let y = 0, i = 0; y < h; y++)
+      for (let x = 0; x < w; x++, i++) paint(i, color((x + 0.5) / w, (y + 0.5) / h));
+    return;
+  }
+  const SIZE = 4096;
+  const table = Array.from({ length: SIZE + 1 }, (_, i) => colorAt(g, (i / SIZE) * 100));
+  const at = positions(g, w, h);
+  for (let y = 0, i = 0; y < h; y++)
+    for (let x = 0; x < w; x++, i++) paint(i, table[Math.round(clamp(at(x + 0.5, y + 0.5)) * SIZE)]);
+}
+// The gradient as image data, for a canvas.
+export function toPixels(g, w, h) {
+  const data = new Uint8ClampedArray(w * h * 4);
+  eachPixel(g, w, h, (i, [r, gr, b, a]) => {
+    data[i * 4] = r * 255;
+    data[i * 4 + 1] = gr * 255;
+    data[i * 4 + 2] = b * 255;
+    data[i * 4 + 3] = a * 255;
+  });
+  return data;
+}
+// Which pixels are too close to `text` to read: 1 for each one under `need`.
+export function unreadable(g, text, behind, w, h, need = 4.5) {
+  const out = new Uint8Array(w * h);
+  const ink = luminance(hexToRgb(text));
+  const page = hexToRgb(behind);
+  const seen = new Map();
+  eachPixel(g, w, h, (i, c) => {
+    const rgb = [0, 1, 2].map((n) => Math.round((c[n] * c[3] + page[n] * (1 - c[3])) * 255));
+    const key = (rgb[0] << 16) | (rgb[1] << 8) | rgb[2];
+    let bad = seen.get(key);
+    if (bad === undefined) {
+      const l = luminance(rgb.map((n) => n / 255));
+      bad = (Math.max(l, ink) + 0.05) / (Math.min(l, ink) + 0.05) < need ? 1 : 0;
+      seen.set(key, bad);
+    }
+    out[i] = bad;
+  });
+  return out;
+}
+
 /* ---------- text contrast ---------- */
 // Checks text against the whole gradient. See-through colors are checked over `behind`.
+// For gradient text, pass the page color as both: the contrast of two colors is the same either way round.
 export function readability(g, text, behind = '#ffffff', steps = 400) {
   const ink = hexToRgb(text);
   const page = hexToRgb(behind);
-  const points = [
-    ...Array.from({ length: steps + 1 }, (_, i) => colorAt(g, (i / steps) * 100)),
-    ...g.stops.map((s) => [...hexToRgb(s.color), s.alpha / 100]),
-  ].map(([r, gr, b, a]) =>
+  const score = ([r, gr, b, a]) =>
     contrast(
       ink,
       [r, gr, b].map((c, i) => Math.round((c * a + page[i] * (1 - a)) * 255) / 255),
-    ),
-  );
-  const line = points.slice(0, steps + 1);
+    );
+  let line;
+  let extra;
+  if (g.type === 'mesh') {
+    const color = meshColors(g);
+    const side = Math.min(64, steps);
+    line = Array.from({ length: (side + 1) ** 2 }, (_, i) =>
+      color((i % (side + 1)) / side, Math.floor(i / (side + 1)) / side),
+    );
+    extra = g.stops.map((s) => color(s.x / 100, s.y / 100));
+  } else {
+    line = Array.from({ length: steps + 1 }, (_, i) => colorAt(g, (i / steps) * 100));
+    extra = g.stops.map((s) => [...hexToRgb(s.color), s.alpha / 100]);
+  }
+  line = line.map(score);
   const share = (need) => line.filter((c) => c >= need).length / line.length;
-  return { lowest: Math.min(...points), line, body: share(4.5), large: share(3) };
+  return { lowest: Math.min(...line, ...extra.map(score)), line, body: share(4.5), large: share(3) };
 }
 export const bestText = (g, behind) =>
   readability(g, '#ffffff', behind, 100).lowest >= readability(g, '#000000', behind, 100).lowest
@@ -460,17 +686,17 @@ export const bestText = (g, behind) =>
     : '#000000';
 
 // Moves every color lighter or darker, by the same share, until the text reads at 4.5 to 1. Null if it can't.
-export function fixFor(g, text, behind) {
+export function fixFor(g, text, behind, steps) {
   const darker = luminance(hexToRgb(text)) > 0.18;
-  for (let k = 0.02; k < 1.001; k += 0.02) {
-    const next = {
-      ...g,
-      stops: g.stops.map((s) => {
-        const [L, C, h] = rgbToOklch(hexToRgb(s.color));
-        return { ...s, color: oklch(darker ? L * (1 - k) : L + (1 - L) * k, C * (1 - k * 0.6), h) };
-      }),
-    };
-    if (readability(next, text, behind).lowest >= 4.5) return next;
+  const move = (color, k) => {
+    const [L, C, h] = rgbToOklch(hexToRgb(color));
+    return oklch(darker ? L * (1 - k) : L + (1 - L) * k, C * (1 - k * 0.6), h);
+  };
+  for (let k = 0; k < 1.001; k += 0.02) {
+    const next = k
+      ? { ...g, base: move(g.base, k), stops: g.stops.map((s) => ({ ...s, color: move(s.color, k) })) }
+      : g;
+    if (readability(next, text, behind, steps).lowest >= 4.5) return next;
   }
   return null;
 }

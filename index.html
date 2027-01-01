@@ -4,28 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- seo:start -->
-<title>Gradient Studio: Design CSS Gradients With Readable Text</title>
-<meta name="description" content="Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.">
+<title>Gradient Studio: CSS and Mesh Gradients With Readable Text</title>
+<meta name="description" content="Design linear, radial, conic and mesh gradients, check that text on them is readable, add motion, and copy clean CSS. Free and private.">
 <link rel="canonical" href="https://jdc724.github.io/gradient-studio/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gradient Studio">
-<meta property="og:title" content="Gradient Studio: Design CSS Gradients With Readable Text">
-<meta property="og:description" content="Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.">
+<meta property="og:title" content="Gradient Studio: CSS and Mesh Gradients With Readable Text">
+<meta property="og:description" content="Design linear, radial, conic and mesh gradients, check that text on them is readable, add motion, and copy clean CSS. Free and private.">
 <meta property="og:url" content="https://jdc724.github.io/gradient-studio/">
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","inLanguage":"en"},{"@type":"WebApplication","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","description":"Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://jdc724.github.io/gradient-studio/assets/img/social-card.png","dateModified":"2027-01-01"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","inLanguage":"en"},{"@type":"WebApplication","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","description":"Design linear, radial, conic and mesh gradients, check that text on them is readable, add motion, and copy clean CSS. Free and private.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://jdc724.github.io/gradient-studio/assets/img/social-card.png","dateModified":"2027-01-01"}]}</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
-<body>
+<body class="app">
 <a class="skip" href="#main" id="skip">Skip to main content</a>
 <header>
 <a class="brand" href="./">Gradient Studio</a>
@@ -36,65 +36,103 @@
 <main id="main" tabindex="-1">
 <noscript><p class="page">The studio needs JavaScript. The <a href="gallery/">gallery</a> works without it, with CSS to copy for every gradient.</p></noscript>
 <section id="v-studio" aria-labelledby="h-studio">
+<h1 id="h-studio" class="vh" tabindex="-1">Design a gradient</h1>
 <div class="stage">
-<div class="view" id="view" role="img" aria-label="Gradient preview"><div class="paint" id="paint"></div>
-<div class="sample" id="sample"><p>Sample heading</p><p>Body text at 16 pixels, to see how words sit on this gradient.</p></div>
-<svg id="aim" aria-hidden="true"><line class="o"/><line class="i"/><circle class="o" r="13"/><circle class="i" r="13"/></svg></div>
-<div class="bench">
+<div class="view" id="view">
+<div id="picture" role="img" aria-label="Gradient preview">
+<div class="paint" id="paint"></div>
+<canvas id="fails" hidden></canvas>
+<div class="poster" id="poster"><p id="poster-name"></p><p id="poster-text">Small text needs the most contrast. This line is 16 pixels.</p></div>
+<div class="mock" id="mock" hidden><div class="mock-top"><b>Fernway</b><span>Plans</span><span>Stories</span><span>Help</span></div><div class="mock-hero" id="mock-hero"><p>Good mornings start outside</p><p>Short walks near you, mapped by people who live there.</p><b>Find a walk</b></div><div class="mock-row"><div><i id="mock-a"></i><b>Under an hour</b><span>Loops for a lunch break</span></div><div><i id="mock-b"></i><b>Step-free</b><span>Paved and level all the way</span></div><div><i id="mock-c"></i><b>By the water</b><span>Rivers, lakes and harbors</span></div></div></div>
+</div>
+<svg id="aim" aria-hidden="true"></svg>
+<div class="tools" role="group" aria-label="Preview">
+<button type="button" id="random">Surprise me</button>
+<button type="button" id="undo" title="Undo"><span class="vh">Undo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button type="button" id="redo" title="Redo"><span class="vh">Redo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button type="button" id="play" hidden><span class="vh" id="play-t">Pause motion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-i" d="M8 5v14M16 5v14"/></svg></button>
+<button type="button" id="try" aria-pressed="false" title="Show on a web page"><span class="vh">Show on a web page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18"/></svg></button>
+<button type="button" id="solo" aria-pressed="false" title="Hide controls"><span class="vh">Hide controls</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+</div>
+<div class="dock" id="dock">
+<div id="line-tools">
 <div class="track" id="track"><div class="bar" id="bar"></div><div class="ends"><div id="pins"></div></div></div>
 <svg class="strip" id="strip" viewBox="0 0 401 10" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hatch" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10"/></pattern></defs><g id="bands"></g></svg>
+</div>
 <p class="key" id="key"></p>
+<div class="film" id="film" role="toolbar" aria-label="Start from a gallery gradient"></div>
 </div>
-<section class="out" aria-labelledby="h-css">
-<div class="row sp"><h2 id="h-css">CSS</h2><div class="row"><button type="button" id="undo"><span class="vh">Undo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" id="redo"><span class="vh">Redo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button><button type="button" id="copy" class="go">Copy CSS</button></div></div>
-<pre id="css" tabindex="0" role="region" aria-label="CSS code"><code id="code"></code></pre>
-</section>
 </div>
-<div class="panel">
-<h1 id="h-studio" tabindex="-1">Design a gradient</h1>
-<div class="row"><button type="button" id="import">Open CSS</button><button type="button" id="random">Surprise me</button></div>
-<section aria-labelledby="h-shape"><h2 id="h-shape">Shape</h2>
+<div class="panel" id="panel">
+<div class="panel-top">
+<div class="f"><label for="name">Name</label><input type="text" id="name" maxlength="60" autocomplete="off" spellcheck="false"></div>
 <fieldset class="seg"><legend class="vh">Type</legend>
-<label><input type="radio" name="type" value="linear"><span>Linear</span></label><label><input type="radio" name="type" value="radial"><span>Radial</span></label><label><input type="radio" name="type" value="conic"><span>Conic</span></label></fieldset>
+<label><input type="radio" name="type" value="linear"><span>Linear</span></label><label><input type="radio" name="type" value="radial"><span>Radial</span></label><label><input type="radio" name="type" value="conic"><span>Conic</span></label><label><input type="radio" name="type" value="mesh"><span>Mesh</span></label></fieldset>
+<div class="tabs" role="tablist" aria-label="Gradient settings">
+<button type="button" role="tab" id="tab-color" aria-controls="p-color">Color</button><button type="button" role="tab" id="tab-text" aria-controls="p-text">Text</button><button type="button" role="tab" id="tab-motion" aria-controls="p-motion">Motion</button><button type="button" role="tab" id="tab-css" aria-controls="p-css">CSS</button>
+</div>
+</div>
+<div class="sheets">
+<div role="tabpanel" id="p-color" aria-labelledby="tab-color">
+<h2 id="h-colors" tabindex="-1">Colors</h2>
+<div class="stops-h" id="stops-h" aria-hidden="true"></div>
+<ul id="stops" class="stops"></ul>
+<p class="err" id="stop-err" role="alert"></p>
+<div class="row"><button type="button" id="add">Add a color</button><button type="button" id="flip">Reverse</button><button type="button" id="even">Space evenly</button></div>
+<div class="row" data-for="mesh"><div class="f"><label for="base">Color underneath</label><input type="color" id="base"></div></div>
+<div class="row" data-for="linear radial conic"><div class="f"><label for="space">Blend in</label><select id="space" aria-describedby="space-tip"><option value="oklch">OKLCH</option><option value="oklab">OKLab</option><option value="srgb">sRGB</option></select></div>
+<div class="f" id="hue-f"><label for="hue">Way around the wheel</label><select id="hue"><option value="shorter">Short way</option><option value="longer">Long way</option></select></div></div>
+<p class="mut" id="space-tip"></p>
+<div data-for="linear radial conic" class="group"><h2>Shape</h2>
 <div class="pair" data-for="linear conic"><label for="angle" id="angle-l">Angle in degrees</label><input type="range" id="angle-r" min="0" max="360" step="1" aria-labelledby="angle-l"><input type="number" id="angle" min="0" max="360" step="any"></div>
 <div class="row" data-for="radial"><div class="f"><label for="shape">Outline</label><select id="shape"><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select></div>
 <div class="f"><label for="size">Reaches to</label><select id="size"><option value="farthest-corner">Farthest corner</option><option value="farthest-side">Farthest side</option><option value="closest-corner">Closest corner</option><option value="closest-side">Closest side</option></select></div></div>
 <div class="pair" data-for="radial conic"><label for="x" id="x-l">Center, percent from left</label><input type="range" id="x-r" min="0" max="100" aria-labelledby="x-l"><input type="number" id="x" min="0" max="100" step="any"></div>
 <div class="pair" data-for="radial conic"><label for="y" id="y-l">Center, percent from top</label><input type="range" id="y-r" min="0" max="100" aria-labelledby="y-l"><input type="number" id="y" min="0" max="100" step="any"></div>
-<label class="tick"><input type="checkbox" id="repeat"> Repeat the colors</label>
-</section>
-<section aria-labelledby="h-colors"><h2 id="h-colors" tabindex="-1">Colors</h2>
-<div class="stops-h" aria-hidden="true"><span>Color</span><span>Position %</span><span>Opacity %</span></div>
-<ul id="stops" class="stops"></ul>
-<p class="err" id="stop-err" role="alert"></p>
-<div class="row"><button type="button" id="add">Add a color</button><button type="button" id="flip">Reverse</button><button type="button" id="even">Space evenly</button></div>
-<div class="row"><div class="f"><label for="space">Blend in</label><select id="space" aria-describedby="space-tip"><option value="oklch">OKLCH</option><option value="oklab">OKLab</option><option value="srgb">sRGB</option></select></div>
-<div class="f" id="hue-f"><label for="hue">Path around the color wheel</label><select id="hue"><option value="shorter">Short way</option><option value="longer">Long way</option></select></div></div>
-<p class="mut" id="space-tip"></p>
-</section>
-<section aria-labelledby="h-text"><h2 id="h-text">Text contrast</h2>
-<fieldset class="seg"><legend>Text color</legend>
+<label class="tick"><input type="checkbox" id="repeat"> Repeat the colors</label></div>
+</div>
+<div role="tabpanel" id="p-text" aria-labelledby="tab-text" hidden>
+<h2 id="h-text" tabindex="-1">Text contrast</h2>
+<fieldset class="seg"><legend>Where is the gradient?</legend>
+<label><input type="radio" name="use" value="background"><span>Behind the text</span></label><label><input type="radio" name="use" value="text"><span>Inside the text</span></label></fieldset>
+<fieldset class="seg" id="ink-set"><legend>Text color</legend>
 <label><input type="radio" name="ink" value="auto"><span>Best</span></label><label><input type="radio" name="ink" value="#ffffff"><span>White</span></label><label><input type="radio" name="ink" value="#000000"><span>Black</span></label><label><input type="radio" name="ink" value="own"><span>Other</span></label></fieldset>
 <div class="row"><div class="f" id="ink-f"><label for="ink-own">Other text color</label><input type="color" id="ink-own"></div>
-<div class="f" id="behind-f"><label for="behind">Color behind the gradient</label><input type="color" id="behind" aria-describedby="behind-tip"><small id="behind-tip" class="mut">Shows through see-through colors. It isn’t part of the CSS.</small></div></div>
+<div class="f" id="behind-f"><label for="behind">Page color</label><input type="color" id="behind" aria-describedby="behind-tip"><small id="behind-tip" class="mut"></small></div></div>
 <div id="verdict" class="verdict"></div>
 <div class="row"><button type="button" id="fix"></button></div>
-<label class="tick"><input type="checkbox" id="show"> Show sample text on the preview</label>
-</section>
-<section aria-labelledby="h-export"><h2 id="h-export">Save and export</h2>
-<div class="row"><div class="f"><label for="name">Name</label><input type="text" id="name" maxlength="60" autocomplete="off"></div>
-<div class="f"><label for="format">Write the CSS as</label><select id="format"><option value="class">A class</option><option value="variable">A custom property</option><option value="value">The value only</option></select></div></div>
+<label class="tick" id="mark-f"><input type="checkbox" id="mark"> Mark where body text fails on the preview</label>
+<label class="tick" id="show-f"><input type="checkbox" id="show"> Show sample text on the preview</label>
+</div>
+<div role="tabpanel" id="p-motion" aria-labelledby="tab-motion" hidden>
+<h2>Motion</h2>
+<fieldset class="seg"><legend>Movement</legend>
+<label><input type="radio" name="motion" value="none"><span>Still</span></label><label><input type="radio" name="motion" value="drift"><span>Drift</span></label><label id="turn-l"><input type="radio" name="motion" value="turn"><span>Turn</span></label></fieldset>
+<p class="mut" id="motion-tip"></p>
+<div class="pair" id="seconds-f"><label for="seconds" id="seconds-l">Seconds for one pass</label><input type="range" id="seconds-r" min="3" max="60" step="1" aria-labelledby="seconds-l"><input type="number" id="seconds" min="3" max="120" step="any"></div>
+<p id="calm" class="note"></p>
+</div>
+<div role="tabpanel" id="p-css" aria-labelledby="tab-css" hidden>
+<div class="row sp"><h2>CSS</h2><button type="button" id="import">Open CSS</button></div>
+<pre id="css" tabindex="0" role="region" aria-label="CSS code"><code id="code"></code></pre>
+<div class="f"><label for="format">Write the CSS as</label><select id="format"><option value="class">A class</option><option value="variable">A custom property</option><option value="value">The value only</option></select></div>
 <label class="tick" id="fall-f"><input type="checkbox" id="fallback" aria-describedby="fall-tip"> Include a fallback for older browsers</label>
 <p class="mut" id="fall-tip"></p>
-<div class="row"><button type="button" id="save" class="go">Save gradient</button><button type="button" id="save-new">Save as new</button><button type="button" id="download">Download .css</button><button type="button" id="link">Copy link</button></div>
-</section>
+<div class="row"><button type="button" id="download">Download .css</button><button type="button" id="link">Copy link</button></div>
+<div class="group" id="image-f"><h2>Image</h2>
+<div class="row end"><div class="f"><label for="pixels">Size in pixels</label><select id="pixels"><option value="1920x1080">1920 × 1080, wide screen</option><option value="3840x2160">3840 × 2160, 4K wallpaper</option><option value="1200x630">1200 × 630, link preview</option><option value="1080x1080">1080 × 1080, square post</option><option value="1170x2532">1170 × 2532, phone wallpaper</option></select></div><button type="button" id="png">Download PNG</button></div></div>
 </div>
+</div>
+<div class="panel-end"><button type="button" id="copy" class="live">Copy CSS</button><button type="button" id="save">Save</button><button type="button" id="save-new">Save as new</button></div>
+</div>
+<button type="button" id="unsolo" hidden>Show controls</button>
 </section>
-<section class="page" id="v-saved" aria-labelledby="h-saved" hidden>
-<h1 id="h-saved" tabindex="-1">Saved gradients</h1>
+<section class="page wide" id="v-saved" aria-labelledby="h-saved" hidden>
+<h1 id="h-saved" tabindex="-1">Saved</h1>
 <p class="lead" id="saved-lead"></p>
 <div class="row"><button type="button" id="all">Download all as CSS</button></div>
-<ul class="swatches" id="saved-list"></ul>
+<ul class="wall" id="saved-list"></ul>
 </section>
 </main>
 <!-- footer:start -->

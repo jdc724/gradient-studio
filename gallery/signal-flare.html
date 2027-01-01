@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -32,13 +32,13 @@
   background: linear-gradient(180deg, rgb(11 11 11 / 0%) 30%, rgb(11 11 11 / 85%) 100%);
   background: linear-gradient(180deg in oklab, rgb(11 11 11 / 0%) 30%, rgb(11 11 11 / 85%) 100%);
 }
-.full-spectrum {
-  background: linear-gradient(90deg, #ff6b6b 0%, #fa762d 6.25%, #f77912 7.81%, #f37e00 9.38%, #ea8700 12.5%, #cd9a00 18.75%, #a4ac00 25%, #8bb300 28.13%, #7cb71e 29.69%, #6bba36 31.25%, #40bf58 34.38%, #18c166 35.94%, #00c274 37.5%, #00c0d3 50%, #00b6f6 56.25%, #00afff 59.38%, #00abff 60.94%, #21a8ff 62.5%, #42a4ff 64.06%, #57a0ff 65.63%, #7897ff 68.75%, #a888ff 75%, #bb81fc 78.13%, #cc7aee 81.25%, #e76fc9 87.5%, #f8699d 93.75%, #ff6b6b 100%);
-  background: linear-gradient(90deg in oklch longer hue, #ff6b6b 0%, #ff6b6b 100%);
+.color-wheel {
+  background: conic-gradient(from 0deg at 50% 50%, #f03e3e 0%, #f04128 1.56%, #ee4500 3.13%, #ea5000 6.25%, #d66800 12.5%, #b68100 18.75%, #879600 25%, #669e00 28.13%, #34a500 31.25%, #00a815 32.81%, #00aa35 34.38%, #00ae5c 37.5%, #00af97 43.75%, #00a9c8 50%, #009bee 56.25%, #0093fb 59.38%, #008aff 62.5%, #0e85ff 64.06%, #3b80ff 65.63%, #6476ff 68.75%, #9864fa 75%, #be53db 81.25%, #d944b0 87.5%, #ea3b7c 93.75%, #f03e3e 100%);
+  background: conic-gradient(from 0deg at 50% 50% in oklch longer hue, #f03e3e 0%, #f03e3e 100%);
 }
-.last-light {
-  background: linear-gradient(180deg, #3b2a78 0%, #6a348a 15%, #9c3d8f 30%, #c84684 44%, #f0566b 58%, #fc7857 69%, #ff9a52 80%, #ffbe66 90%, #ffe08a 100%);
-  background: linear-gradient(180deg in oklch, #3b2a78 0%, #9c3d8f 30%, #f0566b 58%, #ff9a52 80%, #ffe08a 100%);
+.brushed-metal {
+  background: conic-gradient(from 30deg at 50% 50%, #e9ecef 0%, #868e96 14%, #f8f9fa 28%, #868e96 46%, #e9ecef 60%, #6c757d 78%, #e9ecef 100%);
+  background: conic-gradient(from 30deg at 50% 50% in oklch, #e9ecef 0%, #868e96 14%, #f8f9fa 28%, #868e96 46%, #e9ecef 60%, #6c757d 78%, #e9ecef 100%);
 }
 </style>
 </head>
@@ -51,31 +51,41 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Signal flare</span></li></ol></nav>
-<h1>Signal flare</h1>
+<div class="wash signal-flare">
+<div class="label">
+<h1 style="--n:12">Signal flare</h1>
 <p class="lead">Hot pink, orange and a pale tip.</p>
-<div class="chip big"><div class="signal-flare"></div></div>
-<p><a class="cta" href="../#use-signal-flare">Open in the studio</a></p>
+</div>
+<div class="row"><a class="cta" href="../#use-signal-flare">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Signal flare</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Signal flare"><code>.signal-flare {
+<pre tabindex="0" role="region" aria-label="CSS for Signal flare"><code id="css">.signal-flare {
   background: radial-gradient(circle farthest-corner at 80% 15%, #fff3bf 0%, #fdc774 11%, #ff922b 22%, #ff7933 30.25%, #fb5e45 38.5%, #e6276f 55%, #c22188 66.25%, #9b2097 77.5%, #731f9b 88.75%, #4c1d95 100%);
   background: radial-gradient(circle farthest-corner at 80% 15% in oklch, #fff3bf 0%, #ff922b 22%, #e6276f 55%, #4c1d95 100%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#fff3bf"></i><span><code>#fff3bf</code> at 0%</span></li>
-<li><i style="background:#ff922b"></i><span><code>#ff922b</code> at 22%</span></li>
-<li><i style="background:#e6276f"></i><span><code>#e6276f</code> at 55%</span></li>
-<li><i style="background:#4c1d95"></i><span><code>#4c1d95</code> at 100%</span></li></ul>
+<ul class="facts"><li style="--c:#fff3bf;--t:#000"><code>#fff3bf</code><br>at 0%</li>
+<li style="--c:#ff922b;--t:#000"><code>#ff922b</code><br>at 22%</li>
+<li style="--c:#e6276f;--t:#000"><code>#e6276f</code><br>at 55%</li>
+<li style="--c:#4c1d95;--t:#fff"><code>#4c1d95</code><br>at 100%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>1.1 to 1</strong> for white text and <strong>1.9 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1. This one is best kept for decoration.</p>
-<h2>More for decoration</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="photo-fade"></div></div><h3><a href="photo-fade.html">Photo fade</a></h3></li>
-<li><div class="chip"><div class="full-spectrum"></div></div><h3><a href="full-spectrum.html">Full spectrum</a></h3></li>
-<li><div class="chip"><div class="last-light"></div></div><h3><a href="last-light.html">Last light</a></h3></li>
-</ul>
+<div class="scores"><p><b>1.1</b> to 1 for white text</p><p><b>1.9</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1. This one is best kept for decoration.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for decoration</h2></div>
+<ul class="mosaic">
+<li class="photo-fade" style="grid-column:span 4"><div class="label"><h3><a href="photo-fade.html">Photo fade</a></h3>
+<p>Clear at the top and dark at the bottom, to lay over a photo.</p></div></li>
+<li class="color-wheel" style="grid-column:span 4"><div class="label"><h3><a href="color-wheel.html">Color wheel</a></h3>
+<p>The classic hue circle.</p></div></li>
+<li class="brushed-metal" style="grid-column:span 4"><div class="label"><h3><a href="brushed-metal.html">Brushed metal</a></h3>
+<p>Alternating grays around a point, like a dial.</p></div></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -89,5 +99,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

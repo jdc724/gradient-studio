@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { GALLERY, GROUPS } from '../assets/js/data.js';
 import {
   HUES,
+  MOTIONS,
+  USES,
   SHAPES,
   SIZES,
   SPACES,
@@ -63,9 +65,16 @@ for (; made < 2000; made++) {
     repeat: !random(3),
     space: from(SPACES),
     hue: from(HUES),
+    base: `#${random(16777216).toString(16).padStart(6, '0')}`,
+    use: from(USES),
+    motion: from(MOTIONS),
+    seconds: 3 + random(40),
     stops: Array.from({ length: 2 + random(7) }, () => ({
       color: `#${random(16777216).toString(16).padStart(6, '0')}`,
       at: random(101),
+      x: random(101),
+      y: random(101),
+      r: 5 + random(146),
       alpha: random(3) ? 100 : random(101),
     })),
   });
@@ -147,9 +156,12 @@ for (const file of files) {
       target = join(target, 'index.html');
     need(existsSync(join(ROOT, target)), `${file}: broken link ${href}`);
     if (!hash) continue;
-    const known = hash.startsWith('use-')
-      ? slugs.has(hash.slice(4))
-      : ['main', 'studio', 'saved'].includes(hash);
+    const known =
+      target !== 'index.html'
+        ? readFileSync(join(ROOT, target), 'utf8').includes(`id="${hash}"`)
+        : hash.startsWith('use-')
+          ? slugs.has(hash.slice(4))
+          : ['main', 'studio', 'saved'].includes(hash);
     need(known, `${file}: nothing at ${href}`);
   }
 }

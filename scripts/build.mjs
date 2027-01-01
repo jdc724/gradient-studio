@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GALLERY, GROUPS } from '../assets/js/data.js';
-import { clean, exportCss, readability, slug } from '../assets/js/gradient.js';
+import { clean, contrast, exportCss, hexToRgb, readability, slug } from '../assets/js/gradient.js';
 import { guide, guideCss } from './guide.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -18,7 +18,7 @@ const {
 const checking = process.argv.includes('--check');
 const NAME = 'Gradient Studio';
 const ABOUT =
-  'Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.';
+  'Design linear, radial, conic and mesh gradients, check that text on them is readable, add motion, and copy clean CSS. Free and private.';
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -40,7 +40,7 @@ const seo = ({ title, description, path, base, data }) => `<title>${esc(title)}<
 <meta property="og:image" content="${SITE}assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">
@@ -64,7 +64,7 @@ const footer = (base) => `<footer>
 <nav aria-label="Footer"><ul><li><a href="${base || './'}">Studio</a></li><li><a href="${repository}">Source code on GitHub</a></li><li><a href="${repository}/issues/new/choose">Report a problem</a></li></ul></nav>
 </footer>${connect(base)}`;
 
-function page({ title, description, path, heading, lead, main, css, crumbs, section }) {
+function page({ title, description, path, heading, lead, main, css, crumbs, section, script }) {
   const base = '../';
   const trail = [['Home', '', base], ...crumbs];
   const data = {
@@ -111,14 +111,14 @@ ${css}
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol>${trail.map(([name, , href], i) => `<li>${i < trail.length - 1 ? `<a href="${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`}</li>`).join('')}</ol></nav>
-<h1>${esc(heading)}</h1>
-<p class="lead">${esc(lead)}</p>
-${main}
-</div>
+${main({ crumbs: `<nav class="crumbs" aria-label="Breadcrumb"><ol>${trail.map(([name, , href], k) => `<li>${k < trail.length - 1 ? `<a href="${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`}</li>`).join('')}</ol></nav>` })}
 </main>
-${footer(base)}
+${footer(base)}${
+    script
+      ? `
+<script src="${base}assets/js/${script}" defer></script>`
+      : ''
+  }
 </body>
 </html>
 `;
@@ -127,74 +127,119 @@ ${footer(base)}
 /* ---------- pages ---------- */
 const out = new Map();
 const cssOf = (x) => exportCss(x.gradient, { name: x.name });
-const ratio = (n) => `${(Math.floor(n * 10) / 10).toFixed(1)} to 1`;
+const ratio = (n) => (Math.floor(n * 10) / 10).toFixed(1);
+// Spreads the meshes through a group, so that soft and sharp gradients take turns.
+function inGroup(id) {
+  const all = items.filter((x) => x.group === id);
+  const soft = all.filter((x) => x.gradient.type === 'mesh');
+  const rest = all.filter((x) => x.gradient.type !== 'mesh');
+  return all.map((_, i) => (i % 3 === 0 && soft.length ? soft : rest.length ? rest : soft).shift());
+}
+// Column spans for each row of the gallery, out of 12.
+const ROWS = [
+  [7, 5],
+  [4, 4, 4],
+  [5, 7],
+  [4, 4, 4],
+];
+function spans(count) {
+  const list = [];
+  for (let i = 0; list.length < count; i++) {
+    const left = count - list.length;
+    list.push(...(left === 1 ? [12] : left === 2 ? [7, 5] : left === 4 ? [5, 7, 7, 5] : ROWS[i % 4]));
+  }
+  return list;
+}
+const tile = (x, span) => {
+  const { text } = GROUPS.find((k) => k.id === x.group);
+  const words = `<h3><a href="${x.slug}.html">${esc(x.name)}</a></h3>\n<p>${esc(x.summary)}</p>`;
+  return `<li class="${x.slug}" style="grid-column:span ${span}${text ? `;--on:${text}` : ''}">${text ? words : `<div class="label">${words}</div>`}</li>`;
+};
 
 out.set(
   'gallery/index.html',
   page({
-    title: 'Gradient Gallery: 24 CSS Gradients With Checked Contrast | Gradient Studio',
-    description: `${items.length} CSS gradients to copy or edit, sorted by the text color that stays readable on them.`,
+    title: `Gradient Gallery: ${items.length} CSS Gradients With Checked Contrast | Gradient Studio`,
+    description: `${items.length} CSS gradients and mesh gradients to copy or edit, sorted by the text color that stays readable on them.`,
     path: 'gallery/',
     heading: 'Gradient gallery',
-    lead: 'Sorted by the text color that stays readable on every part of the gradient.',
     section: 'gallery',
     crumbs: [['Gallery', 'gallery/']],
     css: items.map(cssOf).join('\n'),
-    main: list(
-      GROUPS,
-      (group) => `<h2 id="${group.id}">${group.name}</h2>
-<p>${group.summary}</p>
-<ul class="swatches">
-${list(
-  items.filter((x) => x.group === group.id),
-  (x) =>
-    `<li><div class="chip"><div class="${x.slug}"></div></div><h3><a href="${x.slug}.html">${esc(x.name)}</a></h3><p>${esc(x.summary)}</p></li>`,
-)}
-</ul>`,
-    ),
+    main: ({ crumbs }) => `<div class="intro">
+${crumbs}
+<h1>Gallery</h1>
+<p class="lead">${items.length} gradients, sorted by the text color that stays readable on every part of them. Open one to copy its CSS or change it.</p>
+<nav class="jump" aria-label="Sections">${GROUPS.map((group) => `<a href="#${group.id}">${group.name}</a>`).join('')}</nav>
+</div>
+${list(GROUPS, (group) => {
+  const all = inGroup(group.id);
+  const wide = spans(all.length);
+  return `<section aria-labelledby="${group.id}">
+<div class="band"><h2 id="${group.id}">${group.name}</h2><p>${group.summary}</p></div>
+<ul class="mosaic">
+${list(all, (x, i) => tile(x, wide[i]))}
+</ul>
+</section>`;
+})}`,
   }),
 );
 for (const x of items) {
   const group = GROUPS.find((k) => k.id === x.group);
   const near = items.filter((y) => y.group === x.group && y !== x);
   const at = items.filter((y) => y.group === x.group).indexOf(x);
-  const more = [0, 1, 2].map((i) => near[(at + i) % near.length]);
+  const more = [0, 3, 6].map((i) => near[(at + i) % near.length]);
   const score = (text) => ratio(readability(x.gradient, text).lowest);
-  const clear = x.gradient.stops.some((s) => s.alpha < 100);
+  const clear = x.gradient.type !== 'mesh' && x.gradient.stops.some((s) => s.alpha < 100);
+  const kind =
+    x.gradient.type === 'mesh' ? 'Mesh' : x.gradient.type[0].toUpperCase() + x.gradient.type.slice(1);
+  const top = `<h1 style="--n:${x.name.length}">${esc(x.name)}</h1>\n<p class="lead">${esc(x.summary)}</p>`;
+  const colors = [
+    ...x.gradient.stops.map((s) => [
+      s.color,
+      x.gradient.type === 'mesh'
+        ? `${s.x}% across, ${s.y}% down`
+        : `at ${s.at}%${s.alpha < 100 ? `, ${s.alpha}% opacity` : ''}`,
+    ]),
+    ...(x.gradient.type === 'mesh' ? [[x.gradient.base, 'underneath']] : []),
+  ];
+  const on = (color) => (contrast(hexToRgb(color), [1, 1, 1]) >= 4.5 ? '#fff' : '#000');
   out.set(
     `gallery/${x.slug}.html`,
     page({
-      title: `${x.name}: CSS ${x.gradient.type[0].toUpperCase() + x.gradient.type.slice(1)} Gradient | Gradient Studio`,
-      description: `${x.summary} Copy the CSS for this ${x.gradient.type} gradient or edit it in the studio.`,
+      title: `${x.name}: CSS ${kind} Gradient | Gradient Studio`,
+      description: `${x.summary} Copy the CSS for this ${kind.toLowerCase()} gradient or edit it in the studio.`,
       path: `gallery/${x.slug}.html`,
       heading: x.name,
-      lead: x.summary,
       section: 'gallery',
       crumbs: [
         ['Gallery', 'gallery/', './'],
         [x.name, `gallery/${x.slug}.html`],
       ],
       css: [x, ...more].map(cssOf).join('\n'),
-      main: `<div class="chip big"><div class="${x.slug}"></div></div>
-<p><a class="cta" href="../#use-${x.slug}">Open in the studio</a></p>
+      script: 'pages.js',
+      main: ({ crumbs }) => `<div class="wash ${x.slug}"${group.text ? ` style="--on:${group.text}"` : ''}>
+${group.text ? top : `<div class="label">\n${top}\n</div>`}
+<div class="row"><a class="cta" href="../#use-${x.slug}">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+${crumbs}
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for ${esc(x.name)}"><code>${esc(cssOf(x))}</code></pre>
+<pre tabindex="0" role="region" aria-label="CSS for ${esc(x.name)}"><code id="css">${esc(cssOf(x))}</code></pre>
 <h2>Colors</h2>
-<ul class="facts">${inFacts(x)}</ul>
+<ul class="facts">${list(colors, ([color, note]) => `<li style="--c:${color};--t:${on(color)}"><code>${color}</code><br>${note}</li>`)}</ul>
 <h2>Text contrast</h2>
-<p>${clear ? 'Over a white page, the' : 'The'} lowest contrast is <strong>${score('#ffffff')}</strong> for white text and <strong>${score('#000000')}</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.${group.text ? '' : ' This one is best kept for decoration.'}</p>
-<h2>More ${group.name[0].toLowerCase() + group.name.slice(1)}</h2>
-<ul class="swatches">
-${list(more, (y) => `<li><div class="chip"><div class="${y.slug}"></div></div><h3><a href="${y.slug}.html">${esc(y.name)}</a></h3></li>`)}
-</ul>`,
+<div class="scores"><p><b>${score('#ffffff')}</b> to 1 for white text</p><p><b>${score('#000000')}</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient${clear ? ', over a white page' : ''}. Body text needs 4.5 to 1 and large text needs 3 to 1.${group.text ? '' : ' This one is best kept for decoration.'}</p>
+</div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More ${group.name[0].toLowerCase() + group.name.slice(1)}</h2></div>
+<ul class="mosaic">
+${list(more, (y) => tile(y, 4))}
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>`,
     }),
-  );
-}
-function inFacts(x) {
-  return list(
-    x.gradient.stops,
-    (s) =>
-      `<li><i style="background:${s.color}"></i><span><code>${s.color}</code> at ${s.at}%${s.alpha < 100 ? `, ${s.alpha}% opacity` : ''}</span></li>`,
   );
 }
 out.set(
@@ -202,14 +247,18 @@ out.set(
   page({
     title: 'How to Make CSS Gradients With Readable Text | Gradient Studio',
     description:
-      'How to choose a gradient shape, blend colors without gray in the middle, and keep text on a gradient readable.',
+      'How to make linear, radial, conic and mesh gradients in CSS, blend colors without gray, add motion safely and keep text readable.',
     path: 'guide/',
     heading: 'Guide',
-    lead: 'How the studio works, and how to keep text readable on a gradient.',
     section: 'guide',
     crumbs: [['Guide', 'guide/']],
     css: guideCss,
-    main: `<div class="prose">\n${guide}\n</div>`,
+    main: ({ crumbs }) => `<div class="intro">
+${crumbs}
+<h1>Guide</h1>
+<p class="lead">How the studio works, and how to keep text readable on a gradient.</p>
+</div>
+${guide}`,
   }),
 );
 out.set(
@@ -253,7 +302,7 @@ const fill = (name, html) => {
 fill(
   'seo',
   seo({
-    title: 'Gradient Studio: Design CSS Gradients With Readable Text',
+    title: 'Gradient Studio: CSS and Mesh Gradients With Readable Text',
     description: ABOUT,
     path: '',
     base: '',

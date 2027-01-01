@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { GALLERY } from '../assets/js/data.js';
-import { clean, colorAt, toCss, toFallbackCss } from '../assets/js/gradient.js';
+import { clean, colorAt, toCss, toFallbackCss, toPixels } from '../assets/js/gradient.js';
 import { serve } from './serve.mjs';
 
 const axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
@@ -19,6 +19,8 @@ async function open(options) {
   page.on('pageerror', (e) => problems.push(`Script error: ${e.message}`));
   return page;
 }
+// The radio buttons are drawn by their labels, so they are pressed directly.
+const choose = (page, selector) => page.$eval(selector, (el) => el.click());
 async function audit(page, label) {
   if (!(await page.evaluate('!!window.axe'))) await page.evaluate(axe);
   const found = await page.evaluate(
@@ -38,7 +40,8 @@ try {
   const code = () => page.innerText('#code');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   const focused = () => page.evaluate(() => document.activeElement.id);
-  await page.goto(url);
+  const tab = (name) => page.click(`#tab-${name}`);
+  await page.goto(`${url}#use-mulberry`);
   await page.focus('#connect-close');
   await page.keyboard.press('Enter');
   assert.ok(await page.isHidden('#connect'), 'the invitation closes from the keyboard');
@@ -96,14 +99,15 @@ try {
     '80',
     'markers can be dragged',
   );
-  const grip = await page.locator('#aim circle >> nth=1').boundingBox();
+  const grip = await page.locator('[data-aim=angle] .knob').boundingBox();
   const view = await page.locator('#view').boundingBox();
   await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
   await page.mouse.down();
-  await page.mouse.move(view.x + view.width - 40, view.y + view.height / 2, { steps: 5 });
+  await page.mouse.move(view.x + view.width - 40, view.y + (84 + view.height) / 2, { steps: 5 });
   await page.mouse.up();
   assert.equal(await page.inputValue('#angle'), '90', 'dragging on the preview sets the angle');
 
+  await tab('css');
   await page.click('#import');
   await page.fill('#paste-t', 'color: red');
   await page.click('#paste-form button');
@@ -117,22 +121,27 @@ try {
   assert.equal(await page.inputValue('#name'), 'My hero');
   assert.equal(await focused(), 'import', 'focus returns after the dialog closes');
 
-  await page.check('input[name=ink][value="#ffffff"]', { force: true });
-  assert.match(await page.innerText('#verdict'), /1\.00 to 1/);
+  await tab('text');
+  await choose(page, 'input[name=ink][value="#ffffff"]');
+  assert.match(await page.innerText('#verdict'), /1\.00/);
   await page.click('#fix');
   assert.match(await page.innerText('#verdict'), /Body text: passes everywhere/);
   assert.ok(await page.isHidden('#fix'));
 
+  await tab('color');
   await page.selectOption('#space', 'oklch');
   await page.click('#copy');
   assert.equal(await clipboard(), await page.evaluate(() => document.querySelector('#code').textContent));
+  await tab('css');
   await page.selectOption('#format', 'variable');
   assert.match(await code(), /@supports[\s\S]*--my-hero: linear-gradient\(90deg in oklch/);
   const [file] = await Promise.all([page.waitForEvent('download'), page.click('#download')]);
   assert.equal(file.suggestedFilename(), 'my-hero.css');
   await page.click('#save');
+  await tab('color');
   await page.fill('#angle', '10');
   await page.click('#save-new');
+  await tab('css');
   await page.click('#link');
   const link = await clipboard();
   const shared = await code();
@@ -152,6 +161,7 @@ try {
 
   const other = await open({ viewport: { width: 1300, height: 900 } });
   await other.goto(link);
+  await other.click('#tab-css');
   await other.selectOption('#format', 'variable');
   // The name was saved as "My hero 2" before the link was copied.
   assert.equal(await other.innerText('#code'), shared, 'a shared link opens the same gradient');
@@ -167,11 +177,152 @@ try {
   for (let i = 0; i < 40; i++) await other.click('#random');
   assert.match(await other.innerText('#code'), /gradient\(/, 'damaged storage is ignored');
 
+  /* mesh, motion, gradient text and images */
+  await page.goto('about:blank');
+  await page.goto(`${url}#use-tidepool`);
+  await tab('css');
+  await page.selectOption('#format', 'class');
+  await tab('color');
+  const spots = () => page.locator('.stops li').count();
+  const before = await code();
+  const spot = await page.locator('[data-aim=stop] .dot >> nth=0').boundingBox();
+  await page.mouse.move(spot.x + 10, spot.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(spot.x + 210, spot.y + 110, { steps: 5 });
+  await page.mouse.up();
+  assert.notEqual(await code(), before, 'mesh spots can be dragged');
+  await page.mouse.dblclick(450, 300);
+  assert.equal(await spots(), 5, 'double-click adds a spot');
+  await page.click('#undo');
+  await page.click('#undo');
+  assert.equal(await code(), before, 'undo goes back through mesh changes');
+  await page.fill('.stops [data-key=x] >> nth=0', '40');
+  assert.match(await code(), /at 40% 18%/);
+  const mesh = await code();
+  await tab('css');
+  await page.click('#import');
+  await page.fill('#paste-t', mesh);
+  await page.click('#paste-form button');
+  assert.equal(
+    (await code()).replace(/\.[\w-]+ /, ''),
+    mesh.replace(/\.[\w-]+ /, ''),
+    'a mesh opens again from its CSS',
+  );
+  await choose(page, 'input[name=type][value=linear]');
+  await choose(page, 'input[name=type][value=mesh]');
+  assert.equal(
+    (await code()).split('radial-gradient').length,
+    mesh.split('radial-gradient').length,
+    'changing type keeps the colors',
+  );
+
+  await page.focus('#tab-css');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await focused(), 'tab-color', 'arrow keys move between tabs');
+  await page.focus('#film [tabindex="0"]');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.inputValue('#name'), 'Velvet rope', 'the gallery strip works from the keyboard');
+  await page.click('#solo');
+  assert.ok(await page.isHidden('#panel'));
+  await page.keyboard.press('Escape');
+  assert.ok(await page.isVisible('#panel'), 'Escape brings the controls back');
+  assert.equal(await focused(), 'solo');
+  await page.click('#try');
+  assert.ok(await page.isVisible('#mock'));
+  await page.click('#try');
+
+  await tab('motion');
+  await choose(page, 'input[name=motion][value=drift]');
+  const moving = (p) => p.evaluate(() => getComputedStyle(document.querySelector('.on-show')).animationName);
+  assert.equal(await moving(page), 'none', 'motion stays off for people who ask for less');
+  const live = await open({ viewport: { width: 1300, height: 900 }, reducedMotion: 'no-preference' });
+  for (const kind of ['drift', 'turn'])
+    for (const name of ['mulberry', 'sunburst']) {
+      await live.goto('about:blank');
+      await live.goto(`${url}#use-${name}`);
+      await live.click('#tab-motion');
+      await choose(live, `input[name=motion][value=${kind}]`);
+      assert.equal(await moving(live), `on-show-${kind}`);
+      const look = () =>
+        live.evaluate(() => {
+          const c = getComputedStyle(document.querySelector('.on-show'));
+          return c.backgroundImage + c.backgroundPosition;
+        });
+      const one = await look();
+      await live.waitForTimeout(300);
+      assert.notEqual(await look(), one, `${kind} moves ${name}`);
+      await live.click('#play');
+      await live.waitForTimeout(100);
+      const two = await look();
+      await live.waitForTimeout(200);
+      assert.equal(await look(), two, 'motion can be paused');
+    }
+  await live.click('#tab-text');
+  await choose(live, 'input[name=use][value=text]');
+  assert.equal(
+    await live.evaluate(() => getComputedStyle(document.querySelector('#poster-name')).backgroundClip),
+    'text',
+  );
+  assert.match(await live.innerText('#code'), /background-clip: text/);
+  assert.match(await live.innerText('#verdict'), /gradient text/);
+  await live.click('#fix');
+  assert.match(
+    await live.innerText('#verdict'),
+    /Body text: passes everywhere/,
+    'gradient text can be fixed too',
+  );
+  await live.click('#tab-css');
+  await live.selectOption('#pixels', '1200x630');
+  const [png] = await Promise.all([live.waitForEvent('download'), live.click('#png')]);
+  assert.equal(png.suggestedFilename(), 'sunburst-1200x630.png');
+  const head = readFileSync(await png.path());
+  assert.deepEqual([head.readUInt32BE(16), head.readUInt32BE(20)], [1200, 630]);
+
   /* The contrast check must match what a browser really paints. The fallback is allowed to drift further,
      because straight sRGB stops cannot follow the sharp corners where a channel leaves zero. */
   const lab = await open({ viewport: { width: 1000, height: 40 } });
   let worst = 0;
-  for (const x of GALLERY) {
+  const painted = async (css, width, height) => {
+    await lab.setViewportSize({ width, height });
+    await lab.setContent(
+      `<body style="margin:0;background:#fff"><div style="height:${height}px;background:${css}">`,
+    );
+    const shot = (await lab.screenshot()).toString('base64');
+    return lab.evaluate(
+      async ([data, w, h]) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+        c.drawImage(image, 0, 0);
+        return [...c.getImageData(0, 0, w, h).data];
+      },
+      [shot, width, height],
+    );
+  };
+  // Whole pictures, as the PNG export and the failure stripes see them. Hard edges may differ by a pixel.
+  const shapes = ['farthest-corner', 'farthest-side', 'closest-corner', 'closest-side'].flatMap((size) =>
+    ['circle', 'ellipse'].map((shape) => ({
+      name: `${shape} ${size}`,
+      gradient: { ...GALLERY[3].gradient, type: 'radial', shape, size, x: 30, y: 65 },
+    })),
+  );
+  for (const x of [...GALLERY, ...shapes]) {
+    const g = clean(x.gradient);
+    const real = await painted(toCss(g), 300, 180);
+    const ours = toPixels(g, 300, 180);
+    let wrong = 0;
+    for (let i = 0; i < ours.length; i += 4) {
+      const a = ours[i + 3] / 255;
+      if ([0, 1, 2].some((n) => Math.abs(ours[i + n] * a + 255 * (1 - a) - real[i + n]) > 6)) wrong++;
+    }
+    const share = wrong / (300 * 180);
+    if (share > 0.03)
+      problems.push(`${x.name}: ${(share * 100).toFixed(1)}% of image pixels differ from the browser`);
+  }
+  await lab.setViewportSize({ width: 1000, height: 40 });
+  for (const x of GALLERY.filter((k) => k.gradient.type !== 'mesh')) {
     const g = { ...clean(x.gradient), type: 'linear', angle: 90, repeat: false };
     for (const [css, limit] of [
       [toCss(g), 4],
@@ -226,10 +377,17 @@ try {
     }
     await look.goto('about:blank');
     await look.goto(`${url}#use-photo-fade`);
-    await look.check('input[name=type][value=radial]', { force: true });
-    await look.check('input[name=ink][value=own]', { force: true });
+    await choose(look, 'input[name=type][value=radial]');
+    await look.click('#tab-text');
+    await choose(look, 'input[name=ink][value=own]');
+    for (const t of ['text', 'motion', 'css', 'color']) {
+      await look.click(`#tab-${t}`);
+      if (t === 'motion') await choose(look, 'input[name=motion][value=drift]');
+      await audit(look, `${t} tab at ${width}px`);
+    }
     await look.click('#save');
     await audit(look, `radial with every control at ${width}px`);
+    await look.click('#tab-css');
     await look.click('#import');
     await look.click('#paste-form button');
     await audit(look, `dialog at ${width}px`);
@@ -239,7 +397,7 @@ try {
   }
   assert.deepEqual(problems, []);
   console.log(
-    `Features work, painted colors are within ${worst.toFixed(1)} of 255, and ${pages.length + 3} views have no automated accessibility violations at three widths.`,
+    `Features work, painted colors are within ${worst.toFixed(1)} of 255, and ${pages.length + 7} views have no automated accessibility violations at three widths.`,
   );
 } finally {
   await browser.close();

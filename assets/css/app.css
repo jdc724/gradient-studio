@@ -59,6 +59,14 @@
   unicode-range: U+100-130, U+132-151, U+154-24F, U+259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113;
 }
 
+@font-face {
+  font-family: Anybody;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  src: url(../fonts/anybody-latin.woff2) format('woff2');
+}
+
 /* Grays have no tint, so nothing around a gradient changes how its colors look. */
 :root {
   color-scheme: light dark;
@@ -273,57 +281,83 @@ button svg {
 }
 
 /* studio */
+.app {
+  --panel: 420px;
+}
 #v-studio {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) var(--panel);
 }
 .stage {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: calc(100vh - 61px);
+  height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
-  border-inline-end: 1px solid var(--line);
 }
 .view {
   position: relative;
   flex: 1 1 0;
-  min-height: 180px;
+  min-height: 0;
   overflow: hidden;
-  background-color: var(--behind);
+  background: var(--behind);
+  color: var(--ink-on, #000);
 }
+#picture,
 .paint,
-#aim {
+#fails,
+#aim,
+.mock {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.sample {
+.paused .on-show {
+  animation-play-state: paused !important;
+}
+.poster {
   position: absolute;
-  left: clamp(20px, 4vw, 56px);
-  bottom: clamp(20px, 4vw, 48px);
-  max-width: min(440px, 80%);
+  inset: auto 0 0;
+  padding: 0 clamp(18px, 3vw, 44px) clamp(14px, 3vw, 36px);
 }
-.sample p:first-child {
-  font-size: clamp(30px, 4.4vw, 60px);
+#poster-name,
+.ruler,
+.big-name {
+  font-family: Anybody, 'Public Sans', sans-serif;
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
-.sample p + p {
-  margin-top: 10px;
+#poster-name {
+  white-space: nowrap;
+  width: max-content;
+  padding-bottom: 0.06em;
+}
+.ruler-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  contain: strict;
+}
+.ruler {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 100px;
 }
 #aim {
   pointer-events: none;
+  overflow: visible;
+  z-index: 3;
 }
-#aim circle {
+#aim g {
   pointer-events: all;
   cursor: grab;
   touch-action: none;
 }
-#aim circle:active {
+#aim g:active {
   cursor: grabbing;
 }
 #aim .o {
@@ -331,14 +365,66 @@ button svg {
   stroke-width: 7;
   fill: none;
 }
-#aim .i {
+#aim .i,
+#aim .dot {
   stroke: #fff;
   stroke-width: 3;
+}
+#aim .i {
+  fill: none;
+}
+#aim .knob {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 2;
+}
+#aim .hit {
   fill: transparent;
 }
-.bench {
+
+/* controls that sit on the gradient have their own solid background */
+.app header,
+.tools {
+  position: absolute;
+  z-index: 4;
+  top: 16px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.app header {
+  left: 16px;
+  padding: 0 18px;
+  flex-wrap: nowrap;
+}
+.tools {
+  right: 16px;
+  display: flex;
+}
+.tools button {
+  border: 0;
+  height: 46px;
+  background: none;
+  min-width: 44px;
+  padding: 8px 11px;
+  border-radius: 11px;
+}
+.tools button:hover {
+  background: var(--soft);
+}
+.tools button[aria-pressed='true'] {
+  background: var(--acc);
+  color: var(--onacc);
+}
+.tools button[aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.dock {
   flex: none;
-  padding: 18px clamp(16px, 2.5vw, 32px) 0;
+  padding: 16px clamp(18px, 3vw, 44px) 14px;
+  border-top: 1px solid var(--line);
 }
 .track {
   position: relative;
@@ -348,8 +434,7 @@ button svg {
   height: 36px;
   border-radius: 6px;
   border: 1px solid var(--edge);
-  background-color: var(--behind);
-  background-origin: border-box;
+  background-origin: border-box !important;
   cursor: copy;
 }
 .ends {
@@ -389,53 +474,194 @@ button svg {
   color: var(--mut);
   margin-top: 6px;
 }
-.out {
-  flex: none;
-  padding: 12px clamp(16px, 2.5vw, 32px) 20px;
+.film {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 8px -6px 0;
+  padding: 6px;
+  scrollbar-width: thin;
 }
-.out h2 {
-  font-size: 20px;
+.film button {
+  position: relative;
+  flex: 1 0 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--edge);
 }
-pre {
-  margin: 10px 0 0;
-  padding: 14px 16px;
-  max-height: 24vh;
-  overflow: auto;
-  background: var(--soft);
-  border-radius: 8px;
-  font:
-    14px/1.55 ui-monospace,
-    'Cascadia Code',
-    Menlo,
-    Consolas,
-    monospace;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-code {
-  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
-}
+
 .panel {
-  padding: clamp(20px, 2.6vw, 36px) clamp(16px, 2.6vw, 40px) 56px;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--line);
 }
-.panel > * + * {
-  margin-top: 16px;
+.panel-top {
+  flex: none;
+  padding: 16px 24px 0;
+  display: grid;
+  gap: 14px;
 }
-.panel h1 {
-  font-size: clamp(30px, 3.2vw, 42px);
-  font-weight: 800;
+#name {
+  font-family: Anybody, 'Public Sans', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  height: 54px;
 }
-.panel section {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-  margin-top: 24px;
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 -24px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
 }
-.panel section > * + * {
+.tabs button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 8px 4px;
+  border-bottom: 4px solid transparent;
+  border-top: 4px solid transparent;
+  color: var(--mut);
+}
+.tabs button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.tabs button[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.tabs button:focus-visible {
+  outline-offset: -4px;
+}
+.sheets {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+}
+[role='tabpanel'] > * + *,
+.group > * + * {
   margin-top: 14px;
 }
-.panel h2 {
-  font-size: 22px;
+[role='tabpanel'] .group {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 18px;
 }
+.panel h2 {
+  font-size: 20px;
+}
+.panel-end {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+}
+.panel-end button {
+  min-height: 52px;
+}
+.live {
+  flex: 1 1 130px;
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--live, var(--acc));
+  background-origin: border-box;
+  color: var(--live-ink, var(--onacc));
+  border-color: var(--edge);
+}
+.live:hover {
+  background: var(--live, var(--acc));
+  background-origin: border-box;
+  text-decoration: underline;
+}
+#unsolo {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+}
+.solo .app header,
+.solo header,
+.solo .panel,
+.solo .dock,
+.solo .tools,
+.solo #aim {
+  display: none !important;
+}
+.solo #v-studio {
+  display: block;
+}
+
+/* a pretend web page, to see the gradient at work */
+.mock {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #1a1a1a;
+  padding-top: 84px;
+}
+.mock-top {
+  display: flex;
+  gap: 24px;
+  padding: 14px clamp(20px, 5vw, 72px);
+  font-size: 15px;
+}
+.mock-top b {
+  margin-inline-end: auto;
+  font-size: 18px;
+}
+.mock-hero {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px clamp(20px, 5vw, 72px);
+  color: var(--ink-on);
+}
+.mock-hero p:first-child {
+  font-size: clamp(30px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 11em;
+}
+.mock-hero b {
+  background: #fff;
+  color: #1a1a1a;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+.mock-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 22px clamp(20px, 5vw, 72px) 26px;
+  font-size: 15px;
+}
+.mock-row i {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #767676;
+  margin-bottom: 8px;
+}
+.mock-row b,
+.mock-row span {
+  display: block;
+}
+
 fieldset {
   border: 0;
   padding: 0;
@@ -450,6 +676,7 @@ legend {
   flex-wrap: wrap;
 }
 .seg label {
+  position: relative;
   flex: 1 1 64px;
   cursor: pointer;
 }
@@ -461,7 +688,7 @@ legend {
   min-height: 0;
   padding: 0;
 }
-.seg span {
+.seg span:not(.vh) {
   display: grid;
   place-items: center;
   min-height: 44px;
@@ -494,7 +721,7 @@ legend {
 }
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px;
+  grid-template-columns: minmax(0, 1fr) 90px;
   gap: 2px 16px;
   align-items: center;
 }
@@ -533,11 +760,14 @@ input[type='color'] {
 .f {
   display: grid;
   gap: 4px;
-  flex: 1 1 180px;
+  flex: 1 1 160px;
   align-content: start;
 }
 .row:has(> .f) {
   align-items: start;
+}
+.row.end {
+  align-items: end;
 }
 .f label {
   font-weight: 600;
@@ -550,34 +780,51 @@ input[type='color'] {
 .stops-h,
 .stops li {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
-  gap: 8px;
+  grid-template-columns: 46px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 36px;
+  gap: 6px;
   align-items: center;
+}
+.stops-h.mesh,
+.stops.mesh li {
+  grid-template-columns: 44px minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)) 32px;
 }
 .stops-h {
   font-size: 14px;
   font-weight: 600;
 }
+.stops-h.mesh {
+  font-size: 13px;
+  white-space: nowrap;
+}
 .stops-h span:first-child {
   grid-column: 1/3;
 }
-.panel .stops {
+#p-color .stops {
   margin-top: 4px;
 }
 .stops li + li {
   margin-top: 8px;
 }
 .stops input:not([type='color']) {
-  padding-inline: 10px;
+  padding-inline: 8px;
   width: 100%;
 }
+.stops input[type='number'] {
+  appearance: textfield;
+}
+.stops input::-webkit-inner-spin-button {
+  display: none;
+}
 .stops button {
-  width: 44px;
+  width: 36px;
   padding: 0;
   display: grid;
   place-items: center;
   border: 0;
   background: none;
+}
+.stops.mesh button {
+  width: 32px;
 }
 .stops button:hover {
   background: var(--soft);
@@ -593,8 +840,21 @@ input[type='color'] {
 .mut:empty {
   display: none;
 }
+.score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.35;
+}
+.score b {
+  flex: none;
+  font:
+    800 52px/1 Anybody,
+    'Public Sans',
+    sans-serif;
+}
 .verdict ul {
-  margin-top: 8px;
+  margin-top: 10px;
 }
 .verdict li {
   display: flex;
@@ -619,45 +879,74 @@ input[type='color'] {
   background: var(--ink);
   stroke: var(--bg);
 }
+pre {
+  margin: 10px 0 0;
+  padding: 14px 16px;
+  overflow: auto;
+  background: var(--soft);
+  border-radius: 8px;
+  font:
+    14px/1.55 ui-monospace,
+    'Cascadia Code',
+    Menlo,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.panel pre {
+  max-height: 38vh;
+}
+code {
+  font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+}
+.note {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
 
-/* saved and gallery */
+/* saved, gallery and guide */
 .page {
   max-width: 1240px;
   margin: auto;
   padding: clamp(24px, 4vw, 52px) clamp(16px, 2.5vw, 32px) 64px;
 }
+.page.wide {
+  max-width: none;
+}
 .page h1 {
-  font-size: clamp(32px, 5vw, 48px);
-  font-weight: 800;
+  font:
+    800 clamp(48px, 11vw, 150px) / 0.95 Anybody,
+    'Public Sans',
+    sans-serif;
+  font-stretch: 130%;
+  letter-spacing: -0.02em;
 }
 .page > * + * {
   margin-top: 18px;
 }
 .lead {
-  font-size: 18px;
-  max-width: 64ch;
+  font-size: 20px;
+  line-height: 1.45;
+  max-width: 62ch;
 }
-.swatches {
+.wall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-  gap: 32px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 36px 20px;
 }
-.chip {
-  height: 170px;
-  background: var(--behind);
+.tile {
+  height: 260px;
   border-radius: 6px;
-  overflow: hidden;
 }
-.chip > div {
-  height: 100%;
-}
-.swatches h2,
-.swatches h3 {
-  font-size: 19px;
-  font-weight: 700;
+.wall h2 {
+  font:
+    700 26px/1.2 Anybody,
+    'Public Sans',
+    sans-serif;
   letter-spacing: 0;
-  line-height: 1.3;
-  margin: 12px 0 8px;
+  margin: 12px 0 10px;
 }
 
 footer {
@@ -719,18 +1008,22 @@ form {
 .toast:empty {
   padding: 0;
 }
-
-@media (max-height: 640px) and (min-width: 960px) {
-  .stage {
-    position: static;
-    height: auto;
-  }
-  .view {
-    flex: none;
-    height: 320px;
-  }
+/* the invitation would cover controls in the studio, so there it sits under them */
+.app .connect {
+  position: static;
+  margin: 0 clamp(16px, 2.5vw, 32px) 40px;
 }
-@media (max-width: 959px) {
+
+/* phones, small windows and high zoom: one column, with the preview kept in sight */
+@media (max-width: 1099px), (max-height: 599px) {
+  .app header {
+    position: static;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    flex-wrap: wrap;
+    padding: 8px clamp(16px, 2.5vw, 32px);
+  }
   #v-studio {
     display: block;
   }
@@ -738,38 +1031,79 @@ form {
     display: contents;
   }
   .view {
-    height: 300px;
+    height: 380px;
   }
-  /* keep the preview in sight while the controls scroll */
-  @media (min-height: 640px) {
-    .view {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      height: 28vh;
-    }
-    html {
-      scroll-padding-top: calc(28vh + 12px);
-    }
-  }
-  .sample p:first-child {
-    font-size: 28px;
+  .tools {
+    top: 10px;
+    right: 10px;
   }
   .panel {
+    height: auto;
+    border: 0;
     border-top: 1px solid var(--line);
+  }
+  .panel-top {
+    padding-inline: clamp(16px, 3vw, 44px);
+  }
+  .tabs {
+    margin-inline: calc(-1 * clamp(16px, 3vw, 44px));
+  }
+  .sheets {
+    flex: none;
+    overflow: visible;
+    padding-inline: clamp(16px, 3vw, 44px);
+  }
+  .panel-end {
+    padding-inline: clamp(16px, 3vw, 44px);
+  }
+  .mock {
+    padding-top: 60px;
+  }
+  .mock-row {
+    display: none;
+  }
+  .solo .view {
+    height: 100vh;
+    height: 100svh;
+  }
+}
+@media (max-width: 1099px) and (min-height: 640px) {
+  .app:not(.solo) .view {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 38vh;
+  }
+  html:has(.app) {
+    scroll-padding-top: calc(38vh + 12px);
   }
 }
 @media (max-width: 480px) {
+  #poster-text {
+    font-size: 14px;
+  }
+  .tools button {
+    padding-inline: 9px;
+    min-width: 40px;
+  }
   .stops-h,
   .stops li {
-    grid-template-columns: 44px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 32px;
-    gap: 6px;
+    grid-template-columns: 42px minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) 30px;
+  }
+  .stops-h.mesh,
+  .stops.mesh li {
+    grid-template-columns: 38px minmax(0, 1.9fr) repeat(3, minmax(0, 1fr)) 28px;
+    gap: 4px;
   }
   .stops input:not([type='color']) {
-    padding-inline: 6px;
+    padding-inline: 5px;
   }
-  .stops button {
-    width: 32px;
+  .stops.mesh .hex {
+    font-size: 14px;
+  }
+  .stops button,
+  .stops.mesh button {
+    width: 28px;
   }
 }
 @media (forced-colors: active) {
@@ -778,11 +1112,11 @@ form {
     background: Highlight;
     color: HighlightText;
   }
-  .paint,
+  .view,
   .bar,
   .pin,
-  .chip,
-  .big {
+  .tile,
+  .film button {
     forced-color-adjust: none;
   }
 }

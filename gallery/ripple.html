@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -31,13 +31,13 @@
 .sunburst {
   background: repeating-conic-gradient(from 135deg at 50% 100%, #ffd43b 0%, #ffd43b 2.5%, #ff922b 2.5%, #ff922b 5%);
 }
-.brushed-metal {
-  background: conic-gradient(from 30deg at 50% 50%, #e9ecef 0%, #868e96 14%, #f8f9fa 28%, #868e96 46%, #e9ecef 60%, #6c757d 78%, #e9ecef 100%);
-  background: conic-gradient(from 30deg at 50% 50% in oklch, #e9ecef 0%, #868e96 14%, #f8f9fa 28%, #868e96 46%, #e9ecef 60%, #6c757d 78%, #e9ecef 100%);
+.photo-fade {
+  background: linear-gradient(180deg, rgb(11 11 11 / 0%) 30%, rgb(11 11 11 / 85%) 100%);
+  background: linear-gradient(180deg in oklab, rgb(11 11 11 / 0%) 30%, rgb(11 11 11 / 85%) 100%);
 }
-.signal-flare {
-  background: radial-gradient(circle farthest-corner at 80% 15%, #fff3bf 0%, #fdc774 11%, #ff922b 22%, #ff7933 30.25%, #fb5e45 38.5%, #e6276f 55%, #c22188 66.25%, #9b2097 77.5%, #731f9b 88.75%, #4c1d95 100%);
-  background: radial-gradient(circle farthest-corner at 80% 15% in oklch, #fff3bf 0%, #ff922b 22%, #e6276f 55%, #4c1d95 100%);
+.color-wheel {
+  background: conic-gradient(from 0deg at 50% 50%, #f03e3e 0%, #f04128 1.56%, #ee4500 3.13%, #ea5000 6.25%, #d66800 12.5%, #b68100 18.75%, #879600 25%, #669e00 28.13%, #34a500 31.25%, #00a815 32.81%, #00aa35 34.38%, #00ae5c 37.5%, #00af97 43.75%, #00a9c8 50%, #009bee 56.25%, #0093fb 59.38%, #008aff 62.5%, #0e85ff 64.06%, #3b80ff 65.63%, #6476ff 68.75%, #9864fa 75%, #be53db 81.25%, #d944b0 87.5%, #ea3b7c 93.75%, #f03e3e 100%);
+  background: conic-gradient(from 0deg at 50% 50% in oklch longer hue, #f03e3e 0%, #f03e3e 100%);
 }
 </style>
 </head>
@@ -50,30 +50,40 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Ripple</span></li></ol></nav>
-<h1>Ripple</h1>
+<div class="wash ripple">
+<div class="label">
+<h1 style="--n:6">Ripple</h1>
 <p class="lead">Rings that repeat from the center.</p>
-<div class="chip big"><div class="ripple"></div></div>
-<p><a class="cta" href="../#use-ripple">Open in the studio</a></p>
+</div>
+<div class="row"><a class="cta" href="../#use-ripple">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Ripple</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Ripple"><code>.ripple {
+<pre tabindex="0" role="region" aria-label="CSS for Ripple"><code id="css">.ripple {
   background: repeating-radial-gradient(circle farthest-side at 50% 50%, #0c8599 0%, #2891a4 1.13%, #3b9dae 2.25%, #5cb6c4 4.5%, #99e9f2 9%, #5cb6c4 13.5%, #3b9dae 15.75%, #2891a4 16.88%, #0c8599 18%);
   background: repeating-radial-gradient(circle farthest-side at 50% 50% in oklch, #0c8599 0%, #99e9f2 9%, #0c8599 18%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#0c8599"></i><span><code>#0c8599</code> at 0%</span></li>
-<li><i style="background:#99e9f2"></i><span><code>#99e9f2</code> at 9%</span></li>
-<li><i style="background:#0c8599"></i><span><code>#0c8599</code> at 18%</span></li></ul>
+<ul class="facts"><li style="--c:#0c8599;--t:#000"><code>#0c8599</code><br>at 0%</li>
+<li style="--c:#99e9f2;--t:#000"><code>#99e9f2</code><br>at 9%</li>
+<li style="--c:#0c8599;--t:#000"><code>#0c8599</code><br>at 18%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>1.3 to 1</strong> for white text and <strong>4.8 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1. This one is best kept for decoration.</p>
-<h2>More for decoration</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="sunburst"></div></div><h3><a href="sunburst.html">Sunburst</a></h3></li>
-<li><div class="chip"><div class="brushed-metal"></div></div><h3><a href="brushed-metal.html">Brushed metal</a></h3></li>
-<li><div class="chip"><div class="signal-flare"></div></div><h3><a href="signal-flare.html">Signal flare</a></h3></li>
-</ul>
+<div class="scores"><p><b>1.3</b> to 1 for white text</p><p><b>4.8</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1. This one is best kept for decoration.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for decoration</h2></div>
+<ul class="mosaic">
+<li class="sunburst" style="grid-column:span 4"><div class="label"><h3><a href="sunburst.html">Sunburst</a></h3>
+<p>Rays with hard edges around a low center.</p></div></li>
+<li class="photo-fade" style="grid-column:span 4"><div class="label"><h3><a href="photo-fade.html">Photo fade</a></h3>
+<p>Clear at the top and dark at the bottom, to lay over a photo.</p></div></li>
+<li class="color-wheel" style="grid-column:span 4"><div class="label"><h3><a href="color-wheel.html">Color wheel</a></h3>
+<p>The classic hue circle.</p></div></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -87,5 +97,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

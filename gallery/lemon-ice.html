@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -32,13 +32,12 @@
   background: linear-gradient(90deg, #ffc9a3 0%, #ffd866 100%);
   background: linear-gradient(90deg in oklch, #ffc9a3 0%, #ffd866 100%);
 }
-.early-sky {
-  background: linear-gradient(180deg, #a5d8ff 0%, #d9e8ff 55%, #e9e1fd 66.25%, #fadbef 77.5%, #ffdcc2 100%);
-  background: linear-gradient(180deg in oklch, #a5d8ff 0%, #d9e8ff 55%, #ffdcc2 100%);
+.pistachio {
+  background: radial-gradient(ellipse farthest-corner at 50% 50%, #f4fce3 0%, #c0eb75 100%);
+  background: radial-gradient(ellipse farthest-corner at 50% 50% in oklch, #f4fce3 0%, #c0eb75 100%);
 }
-.lilac-paper {
-  background: linear-gradient(150deg, #f3e8ff 0%, #e0e7ff 50%, #ffe9f3 100%);
-  background: linear-gradient(150deg in oklch, #f3e8ff 0%, #e0e7ff 50%, #ffe9f3 100%);
+.sherbet-stripes {
+  background: repeating-linear-gradient(45deg, #ffe3ec 0%, #ffe3ec 5%, #ffd0b5 5%, #ffd0b5 10%);
 }
 </style>
 </head>
@@ -51,29 +50,37 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Lemon ice</span></li></ol></nav>
-<h1>Lemon ice</h1>
+<div class="wash lemon-ice" style="--on:#000000">
+<h1 style="--n:9">Lemon ice</h1>
 <p class="lead">Pale yellow into mint.</p>
-<div class="chip big"><div class="lemon-ice"></div></div>
-<p><a class="cta" href="../#use-lemon-ice">Open in the studio</a></p>
+<div class="row"><a class="cta" href="../#use-lemon-ice">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Lemon ice</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Lemon ice"><code>.lemon-ice {
+<pre tabindex="0" role="region" aria-label="CSS for Lemon ice"><code id="css">.lemon-ice {
   background: linear-gradient(120deg, #fff3a3 0%, #d4f6b7 50%, #b2f2d0 100%);
   background: linear-gradient(120deg in oklch, #fff3a3 0%, #b2f2d0 100%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#fff3a3"></i><span><code>#fff3a3</code> at 0%</span></li>
-<li><i style="background:#b2f2d0"></i><span><code>#b2f2d0</code> at 100%</span></li></ul>
+<ul class="facts"><li style="--c:#fff3a3;--t:#000"><code>#fff3a3</code><br>at 0%</li>
+<li style="--c:#b2f2d0;--t:#000"><code>#b2f2d0</code><br>at 100%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>1.1 to 1</strong> for white text and <strong>16.5 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
-<h2>More for black text</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="apricot"></div></div><h3><a href="apricot.html">Apricot</a></h3></li>
-<li><div class="chip"><div class="early-sky"></div></div><h3><a href="early-sky.html">Early sky</a></h3></li>
-<li><div class="chip"><div class="lilac-paper"></div></div><h3><a href="lilac-paper.html">Lilac paper</a></h3></li>
-</ul>
+<div class="scores"><p><b>1.1</b> to 1 for white text</p><p><b>16.5</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for black text</h2></div>
+<ul class="mosaic">
+<li class="apricot" style="grid-column:span 4;--on:#000000"><h3><a href="apricot.html">Apricot</a></h3>
+<p>Warm and even, from peach to gold.</p></li>
+<li class="pistachio" style="grid-column:span 4;--on:#000000"><h3><a href="pistachio.html">Pistachio</a></h3>
+<p>Soft greens with a light center.</p></li>
+<li class="sherbet-stripes" style="grid-column:span 4;--on:#000000"><h3><a href="sherbet-stripes.html">Sherbet stripes</a></h3>
+<p>Repeating diagonal stripes with hard edges.</p></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -87,5 +94,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 (2027-01-01)
+
+- New design: the gradient fills the screen, with its name in letters that stretch to fit
+- Drag colors, centers and angles on the preview
+- Mesh gradients
+- Gradient text, with its own contrast check
+- Motion that respects reduced motion settings, with a pause button
+- Stripes on the preview where body text fails
+- Preview on a web page, and a view without controls
+- PNG export up to 4K
+- Redesigned gallery with eight mesh gradients, and a redesigned guide
+
+Links and gradients saved in version 1 still open.
+
 ## 1.0.0 (2027-01-01)
 
 First version.

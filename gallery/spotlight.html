@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -32,9 +32,8 @@
   background: conic-gradient(from 210deg at 50% 50%, #7d1128 0%, #4a0d1d 30%, #9b2335 60%, #7d1128 100%);
   background: conic-gradient(from 210deg at 50% 50% in oklch, #7d1128 0%, #4a0d1d 30%, #9b2335 60%, #7d1128 100%);
 }
-.deep-harbor {
-  background: linear-gradient(180deg, #0b7285 0%, #0a4d68 50%, #071e3d 100%);
-  background: linear-gradient(180deg in oklch, #0b7285 0%, #0a4d68 50%, #071e3d 100%);
+.northern-lights {
+  background: radial-gradient(ellipse 60% 60% at 30% 15%, #0f7a4f 0%, rgb(15 122 79 / 84.4%) 25%, rgb(15 122 79 / 50%) 50%, rgb(15 122 79 / 15.6%) 75%, rgb(15 122 79 / 0%) 100%), radial-gradient(ellipse 55% 55% at 65% 30%, #136f83 0%, rgb(19 111 131 / 84.4%) 25%, rgb(19 111 131 / 50%) 50%, rgb(19 111 131 / 15.6%) 75%, rgb(19 111 131 / 0%) 100%), radial-gradient(ellipse 65% 65% at 90% 75%, #5b2a9d 0%, rgb(91 42 157 / 84.4%) 25%, rgb(91 42 157 / 50%) 50%, rgb(91 42 157 / 15.6%) 75%, rgb(91 42 157 / 0%) 100%), radial-gradient(ellipse 55% 55% at 8% 80%, #0a4f5c 0%, rgb(10 79 92 / 84.4%) 25%, rgb(10 79 92 / 50%) 50%, rgb(10 79 92 / 15.6%) 75%, rgb(10 79 92 / 0%) 100%), #07131f;
 }
 .mulberry {
   background: linear-gradient(120deg, #a61e4d 0%, #902792 50%, #7c31af 75%, #5f3dc4 100%);
@@ -51,30 +50,38 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Spotlight</span></li></ol></nav>
-<h1>Spotlight</h1>
+<div class="wash spotlight" style="--on:#ffffff">
+<h1 style="--n:9">Spotlight</h1>
 <p class="lead">A lit circle above the center, for a hero or a slide.</p>
-<div class="chip big"><div class="spotlight"></div></div>
-<p><a class="cta" href="../#use-spotlight">Open in the studio</a></p>
+<div class="row"><a class="cta" href="../#use-spotlight">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Spotlight</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Spotlight"><code>.spotlight {
+<pre tabindex="0" role="region" aria-label="CSS for Spotlight"><code id="css">.spotlight {
   background: radial-gradient(ellipse farthest-corner at 50% 20%, #1864ab 0%, #0f2f57 60%, #081a33 100%);
   background: radial-gradient(ellipse farthest-corner at 50% 20% in oklch, #1864ab 0%, #0f2f57 60%, #081a33 100%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#1864ab"></i><span><code>#1864ab</code> at 0%</span></li>
-<li><i style="background:#0f2f57"></i><span><code>#0f2f57</code> at 60%</span></li>
-<li><i style="background:#081a33"></i><span><code>#081a33</code> at 100%</span></li></ul>
+<ul class="facts"><li style="--c:#1864ab;--t:#fff"><code>#1864ab</code><br>at 0%</li>
+<li style="--c:#0f2f57;--t:#fff"><code>#0f2f57</code><br>at 60%</li>
+<li style="--c:#081a33;--t:#fff"><code>#081a33</code><br>at 100%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>6.0 to 1</strong> for white text and <strong>1.2 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
-<h2>More for white text</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="oxblood-fold"></div></div><h3><a href="oxblood-fold.html">Oxblood fold</a></h3></li>
-<li><div class="chip"><div class="deep-harbor"></div></div><h3><a href="deep-harbor.html">Deep harbor</a></h3></li>
-<li><div class="chip"><div class="mulberry"></div></div><h3><a href="mulberry.html">Mulberry</a></h3></li>
-</ul>
+<div class="scores"><p><b>6.0</b> to 1 for white text</p><p><b>1.2</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for white text</h2></div>
+<ul class="mosaic">
+<li class="oxblood-fold" style="grid-column:span 4;--on:#ffffff"><h3><a href="oxblood-fold.html">Oxblood fold</a></h3>
+<p>A slow turn through dark reds, like folded cloth.</p></li>
+<li class="northern-lights" style="grid-column:span 4;--on:#ffffff"><h3><a href="northern-lights.html">Northern lights</a></h3>
+<p>Green and violet curtains on a night sky.</p></li>
+<li class="mulberry" style="grid-column:span 4;--on:#ffffff"><h3><a href="mulberry.html">Mulberry</a></h3>
+<p>Berry red into violet, with no gray in the middle.</p></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -88,5 +95,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>

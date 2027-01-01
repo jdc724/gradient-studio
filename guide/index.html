@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How to Make CSS Gradients With Readable Text | Gradient Studio</title>
-<meta name="description" content="How to choose a gradient shape, blend colors without gray in the middle, and keep text on a gradient readable.">
+<meta name="description" content="How to make linear, radial, conic and mesh gradients in CSS, blend colors without gray, add motion safely and keep text readable.">
 <link rel="canonical" href="https://jdc724.github.io/gradient-studio/guide/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gradient Studio">
 <meta property="og:title" content="How to Make CSS Gradients With Readable Text | Gradient Studio">
-<meta property="og:description" content="How to choose a gradient shape, blend colors without gray in the middle, and keep text on a gradient readable.">
+<meta property="og:description" content="How to make linear, radial, conic and mesh gradients in CSS, blend colors without gray, add motion safely and keep text readable.">
 <meta property="og:url" content="https://jdc724.github.io/gradient-studio/guide/">
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Guide","description":"How to choose a gradient shape, blend colors without gray in the middle, and keep text on a gradient readable.","url":"https://jdc724.github.io/gradient-studio/guide/","inLanguage":"en","dateModified":"2027-01-01","isPartOf":{"@type":"WebSite","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jdc724.github.io/gradient-studio/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://jdc724.github.io/gradient-studio/guide/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Guide","description":"How to make linear, radial, conic and mesh gradients in CSS, blend colors without gray, add motion safely and keep text readable.","url":"https://jdc724.github.io/gradient-studio/guide/","inLanguage":"en","dateModified":"2027-01-01","isPartOf":{"@type":"WebSite","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jdc724.github.io/gradient-studio/"},{"@type":"ListItem","position":2,"name":"Guide","item":"https://jdc724.github.io/gradient-studio/guide/"}]}]}</script>
 <link rel="stylesheet" href="../assets/css/app.css">
 <link rel="stylesheet" href="../assets/css/pages.css">
 <style>
@@ -35,6 +35,21 @@
   background: linear-gradient(90deg, #1c5fd4 0%, #0663d5 1.56%, #0066d6 3.13%, #006ed6 6.25%, #007cd5 12.5%, #0095c9 25%, #00ba93 50%, #00bf82 56.25%, #00c279 59.38%, #00c374 60.94%, #12c470 62.5%, #2fc46b 64.06%, #41c566 65.63%, #5bc65c 68.75%, #84c848 75%, #c2c81d 87.5%, #ddc70c 93.75%, #f5c518 100%);
   background: linear-gradient(90deg in oklch, #1c5fd4 0%, #f5c518 100%);
 }
+.is-linear {
+  background: linear-gradient(180deg, #3b2a78 0%, #6a348a 15%, #9c3d8f 30%, #c84684 44%, #f0566b 58%, #fc7857 69%, #ff9a52 80%, #ffbe66 90%, #ffe08a 100%);
+  background: linear-gradient(180deg in oklch, #3b2a78 0%, #9c3d8f 30%, #f0566b 58%, #ff9a52 80%, #ffe08a 100%);
+}
+.is-radial {
+  background: radial-gradient(circle farthest-corner at 80% 15%, #fff3bf 0%, #fdc774 11%, #ff922b 22%, #ff7933 30.25%, #fb5e45 38.5%, #e6276f 55%, #c22188 66.25%, #9b2097 77.5%, #731f9b 88.75%, #4c1d95 100%);
+  background: radial-gradient(circle farthest-corner at 80% 15% in oklch, #fff3bf 0%, #ff922b 22%, #e6276f 55%, #4c1d95 100%);
+}
+.is-conic {
+  background: conic-gradient(from 0deg at 50% 50%, #f03e3e 0%, #f04128 1.56%, #ee4500 3.13%, #ea5000 6.25%, #d66800 12.5%, #b68100 18.75%, #879600 25%, #669e00 28.13%, #34a500 31.25%, #00a815 32.81%, #00aa35 34.38%, #00ae5c 37.5%, #00af97 43.75%, #00a9c8 50%, #009bee 56.25%, #0093fb 59.38%, #008aff 62.5%, #0e85ff 64.06%, #3b80ff 65.63%, #6476ff 68.75%, #9864fa 75%, #be53db 81.25%, #d944b0 87.5%, #ea3b7c 93.75%, #f03e3e 100%);
+  background: conic-gradient(from 0deg at 50% 50% in oklch longer hue, #f03e3e 0%, #f03e3e 100%);
+}
+.is-mesh {
+  background: radial-gradient(ellipse 65% 65% at 10% 15%, #ff9fb2 0%, rgb(255 159 178 / 84.4%) 25%, rgb(255 159 178 / 50%) 50%, rgb(255 159 178 / 15.6%) 75%, rgb(255 159 178 / 0%) 100%), radial-gradient(ellipse 65% 65% at 88% 12%, #ffc24a 0%, rgb(255 194 74 / 84.4%) 25%, rgb(255 194 74 / 50%) 50%, rgb(255 194 74 / 15.6%) 75%, rgb(255 194 74 / 0%) 100%), radial-gradient(ellipse 65% 65% at 80% 92%, #9fe06b 0%, rgb(159 224 107 / 84.4%) 25%, rgb(159 224 107 / 50%) 50%, rgb(159 224 107 / 15.6%) 75%, rgb(159 224 107 / 0%) 100%), radial-gradient(ellipse 60% 60% at 12% 92%, #7fe0d4 0%, rgb(127 224 212 / 84.4%) 25%, rgb(127 224 212 / 50%) 50%, rgb(127 224 212 / 15.6%) 75%, rgb(127 224 212 / 0%) 100%), #ffe9c7;
+}
 </style>
 </head>
 <body>
@@ -46,45 +61,60 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
+<div class="intro">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Guide</span></li></ol></nav>
 <h1>Guide</h1>
 <p class="lead">How the studio works, and how to keep text readable on a gradient.</p>
-<div class="prose">
+</div>
+<div class="shapes">
+<figure class="is-linear"><figcaption><b>Linear</b> Runs along an angle</figcaption></figure>
+<figure class="is-radial"><figcaption><b>Radial</b> Spreads from a center</figcaption></figure>
+<figure class="is-conic"><figcaption><b>Conic</b> Turns around a center</figcaption></figure>
+<figure class="is-mesh"><figcaption><b>Mesh</b> Melts spots of color together</figcaption></figure>
+</div>
+<div class="body"><div class="prose">
 <h2 id="start">Make a gradient</h2>
-<ol class="steps prose">
-<li>Choose a shape. Linear runs along an angle, radial spreads from a center, and conic turns around one.</li>
-<li>Set the colors. Type a value such as <code>#0b7285</code>, <code>teal</code> or <code>rgb(11 114 133)</code>, or use the color picker. Select the color bar to add a color at that spot.</li>
-<li>Check the text contrast if words will sit on the gradient.</li>
+<ol>
+<li>Pick a gallery gradient from the strip under the preview, or choose a type and start from there.</li>
+<li>Drag the colors on the preview. Select one to open its color picker, or type a value such as <code>#0b7285</code>, <code>teal</code> or <code>rgb(11 114 133)</code> in the panel.</li>
+<li>Open the Text tab to check the contrast if words will sit on the gradient.</li>
 <li>Choose Copy CSS and paste it into your stylesheet.</li>
 </ol>
+<h2 id="mesh">Mix a mesh</h2>
+<p>A mesh is a set of soft spots over one plain color. Each spot has a place and a reach, and the first in the list is on top. Double-click the preview to add a spot. The CSS is a list of ordinary radial gradients, so it works in every browser and stretches to fit any box.</p>
 <h2 id="blend">Choose how colors blend</h2>
 <p>The same two colors can look quite different in the middle. These bars all run from the same blue to the same yellow.</p>
+</div></div>
 <div class="compare">
-<figure><figcaption>sRGB goes through gray</figcaption><div class="srgb"></div></figure>
-<figure><figcaption>OKLab keeps the brightness even</figcaption><div class="oklab"></div></figure>
-<figure><figcaption>OKLCH goes around the color wheel</figcaption><div class="oklch"></div></figure>
+<figure class="srgb"><figcaption>sRGB goes through gray</figcaption></figure>
+<figure class="oklab"><figcaption>OKLab keeps the brightness even</figcaption></figure>
+<figure class="oklch"><figcaption>OKLCH goes around the color wheel</figcaption></figure>
 </div>
+<div class="body"><div class="prose">
 <p>OKLCH can also take the long way round the wheel. Two reds blended the long way make a full rainbow.</p>
-<h2 id="contrast">Put text on a gradient</h2>
-<p>A gradient has many background colors, so text can be clear at one end and lost at the other. The studio checks the text color against the whole gradient and reports the lowest contrast it finds.</p>
+<h2 id="contrast">Keep text readable</h2>
+<p>A gradient has many colors, so text can be clear in one place and lost in another. The studio checks the whole gradient and reports the lowest contrast it finds.</p>
 <ul>
 <li><strong>Body text needs 4.5 to 1.</strong></li>
 <li><strong>Large text needs 3 to 1.</strong> Large means at least 24 pixels, or about 19 pixels if it’s bold.</li>
 </ul>
-<p>These are the WCAG 2.1 AA levels. Under the color bar, a solid line marks where body text passes and a striped line marks where it doesn’t.</p>
-<p>The check covers every color from 0% to 100%, including any that fall outside your box. That makes it stricter than it may need to be, and never more lenient. It can’t see a photo behind a see-through gradient, so check that by eye or make the gradient more solid.</p>
+<p>These are the WCAG 2.1 AA levels. Turn on “Mark where body text fails” to see the trouble spots striped on the preview, or let the studio adjust the colors until the text passes.</p>
+<p>The check covers every color in the gradient, including any that fall outside your box, so it can be stricter than you need. It can’t see a photo behind a see-through gradient. Check that by eye, or make the gradient more solid.</p>
+<h2 id="text">Put a gradient inside text</h2>
+<p>In the Text tab, choose “Inside the text” and set the page color. The same contrast levels apply, because the letters are read against the page. Thin letters are harder to read than the numbers suggest, so save this for big, heavy words.</p>
+<h2 id="motion">Add motion</h2>
+<p>Drift slides the gradient slowly back and forth. Turn spins the angle of a linear or conic gradient. Both stay still for anyone whose device asks for less motion.</p>
+<p>WCAG also asks for a way to pause anything that moves on its own for more than five seconds beside other content. Add a pause button to your page that sets <code>animation-play-state: paused</code>.</p>
 <h2 id="browsers">Support older browsers</h2>
 <p>Blending in OKLab or OKLCH works in Chrome and Edge 111, Safari 16.2 and Firefox 127, and anything newer. With the fallback on, the CSS has two gradients. Older browsers use the first, which has extra colors where needed, so that it looks nearly the same. Newer browsers use the second.</p>
 <h2 id="import">Open CSS you already have</h2>
-<p>Choose Open CSS and paste a rule or just the gradient. If there are several, the studio reads the last declaration, and the top layer in it. It doesn’t read midpoint hints, lengths in pixels, or blending in other color spaces, and tells you when it meets one.</p>
+<p>In the CSS tab, choose Open CSS and paste a rule or just the gradient. If there are several, the studio reads the last declaration, and the top layer in it. It opens its own meshes too. It doesn’t read midpoint hints, lengths in pixels, or blending in other color spaces, and tells you when it meets one.</p>
 <p>Directions to a corner, such as <code>to top right</code>, depend on the shape of the box. They open as 45 degree angles, which match only in a square.</p>
 <h2 id="keys">Use the keyboard</h2>
-<p>Each color has a marker on the color bar. Tab to it, then press the arrow keys to move it by 1%, or hold Shift to move it by 10%. Home and End go to the ends. Every control on the preview is also in the panel. Ctrl+Z or ⌘Z undoes a change, and adding Shift redoes it.</p>
+<p>Everything you can drag is also in the panel. On the color bar, Tab to a marker, then press the arrow keys to move it by 1%, or hold Shift to move it by 10%. The strip of gallery gradients is one Tab stop, and arrow keys move along it. Ctrl+Z or ⌘Z undoes a change, and adding Shift redoes it. Escape brings back hidden controls.</p>
 <h2 id="saving">Save and share</h2>
-<p>Saved gradients stay in your browser and are lost if its data is cleared, so download the CSS for anything you want to keep. Copy link puts the whole gradient in the link itself, after the #, which browsers don’t send to the server.</p>
-</div>
-</div>
+<p>Saved gradients stay in your browser and are lost if its data is cleared, so download the CSS for anything you want to keep. Copy link puts the whole gradient in the link itself, after the #, which browsers don’t send to the server. Download PNG makes a still image, up to 4K, for wallpaper, slides and posts.</p>
+</div></div>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>

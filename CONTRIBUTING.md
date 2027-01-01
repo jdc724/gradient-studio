@@ -12,6 +12,8 @@ Gallery gradients are in [`assets/js/data.js`](assets/js/data.js). Each one is a
   ['a61e4d 0', '5f3dc4 100']],                                                    // color, position, optional opacity
 ```
 
+For a mesh, set `type: 'mesh'` and a `base` color. Each color is then `'hex x y reach'`, in percent, with an optional opacity.
+
 - Gradients for white or black text must reach 4.5 to 1 everywhere. `npm run validate` checks this.
 - **Keep names the same once published.** Page addresses and links depend on them.
 - Describe what the gradient looks like, in plain language.

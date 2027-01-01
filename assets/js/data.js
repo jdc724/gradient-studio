@@ -183,15 +183,82 @@ export const GALLERY = [
     { angle: 180, space: 'oklab' },
     ['0b0b0b 30 0', '0b0b0b 100 85'],
   ],
+
+  // meshes: 'hex x y reach opacity'
+  [
+    'white-text',
+    'Tidepool',
+    'Teal and ultramarine pools over deep blue, with a plum edge.',
+    { type: 'mesh', base: '#0a1f44' },
+    ['0b7a75 12 18 70', '2b3fb8 82 12 65', '6a1b6e 95 92 60', '0e5f8a 35 95 60'],
+  ],
+  [
+    'white-text',
+    'Velvet rope',
+    'Wine, magenta and ink, like a theater before the lights come up.',
+    { type: 'mesh', base: '#1d0b1f' },
+    ['a8123e 85 20 70', '7a1fa2 15 85 75', 'b0401c 55 105 45', '3a0f5c 20 5 60'],
+  ],
+  [
+    'white-text',
+    'Northern lights',
+    'Green and violet curtains on a night sky.',
+    { type: 'mesh', base: '#07131f' },
+    ['0f7a4f 30 15 60', '136f83 65 30 55', '5b2a9d 90 75 65', '0a4f5c 8 80 55'],
+  ],
+  [
+    'white-text',
+    'Ember glow',
+    'Orange heat low in the frame, smoke above.',
+    { type: 'mesh', base: '#190c0a' },
+    ['c2410c 30 100 60', '9f1239 78 95 60', '5b1a2e 50 45 60', '3b1d3f 90 5 55'],
+  ],
+  [
+    'black-text',
+    'Fruit salad',
+    'Melon, mango, lime and pink, all ripe at once.',
+    { type: 'mesh', base: '#ffe9c7' },
+    ['ff9fb2 10 15 65', 'ffc24a 88 12 65', '9fe06b 80 92 65', '7fe0d4 12 92 60'],
+  ],
+  [
+    'black-text',
+    'Soft focus',
+    'Blush, sky and butter with no edges anywhere.',
+    { type: 'mesh', base: '#fdf6ff' },
+    ['ffc9de 12 20 70', 'bcd9ff 88 25 70', 'fff0a8 60 98 60', 'd9c8ff 15 95 55'],
+  ],
+  [
+    'black-text',
+    'Pool party',
+    'Turquoise water, hot coral and lemon.',
+    { type: 'mesh', base: '#5fdcec' },
+    ['ff9580 90 10 60', 'ffe45c 10 95 60', '8fb8ff 12 8 60', 'ffb3e1 92 95 55'],
+  ],
+  [
+    'black-text',
+    'Desert bloom',
+    'Sand and apricot with a pink flowering corner.',
+    { type: 'mesh', base: '#ffd9a8' },
+    ['ff9d7a 8 90 65', 'ffa6cf 90 12 60', 'ffe88a 25 8 55', 'e8c7ff 95 95 50'],
+  ],
 ].map(([group, name, summary, settings, stops]) => ({
   group,
   name,
   summary,
   gradient: {
     ...settings,
-    stops: stops.map((s) => {
-      const [hex, at, alpha = 100] = s.split(' ');
-      return { color: `#${hex}`, at: +at, alpha: +alpha };
+    stops: stops.map((stop, i) => {
+      const [hex, ...n] = stop.split(' ');
+      if (settings.type !== 'mesh') return { color: `#${hex}`, at: +n[0], alpha: +(n[1] ?? 100) };
+      const [x, y, r, alpha = 100] = n.map(Number);
+      return {
+        color: `#${hex}`,
+        at: Math.round((i / (stops.length - 1)) * 100),
+        x: Math.min(100, x),
+        y: Math.min(100, y),
+        r,
+        alpha,
+      };
     }),
   },
 }));

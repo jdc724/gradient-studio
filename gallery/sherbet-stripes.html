@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta property="og:image:alt" content="The words Gradient Studio in huge letters on a soft turquoise, coral and yellow gradient">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -27,13 +27,11 @@
 .sherbet-stripes {
   background: repeating-linear-gradient(45deg, #ffe3ec 0%, #ffe3ec 5%, #ffd0b5 5%, #ffd0b5 10%);
 }
-.lemon-ice {
-  background: linear-gradient(120deg, #fff3a3 0%, #d4f6b7 50%, #b2f2d0 100%);
-  background: linear-gradient(120deg in oklch, #fff3a3 0%, #b2f2d0 100%);
+.fruit-salad {
+  background: radial-gradient(ellipse 65% 65% at 10% 15%, #ff9fb2 0%, rgb(255 159 178 / 84.4%) 25%, rgb(255 159 178 / 50%) 50%, rgb(255 159 178 / 15.6%) 75%, rgb(255 159 178 / 0%) 100%), radial-gradient(ellipse 65% 65% at 88% 12%, #ffc24a 0%, rgb(255 194 74 / 84.4%) 25%, rgb(255 194 74 / 50%) 50%, rgb(255 194 74 / 15.6%) 75%, rgb(255 194 74 / 0%) 100%), radial-gradient(ellipse 65% 65% at 80% 92%, #9fe06b 0%, rgb(159 224 107 / 84.4%) 25%, rgb(159 224 107 / 50%) 50%, rgb(159 224 107 / 15.6%) 75%, rgb(159 224 107 / 0%) 100%), radial-gradient(ellipse 60% 60% at 12% 92%, #7fe0d4 0%, rgb(127 224 212 / 84.4%) 25%, rgb(127 224 212 / 50%) 50%, rgb(127 224 212 / 15.6%) 75%, rgb(127 224 212 / 0%) 100%), #ffe9c7;
 }
-.apricot {
-  background: linear-gradient(90deg, #ffc9a3 0%, #ffd866 100%);
-  background: linear-gradient(90deg in oklch, #ffc9a3 0%, #ffd866 100%);
+.desert-bloom {
+  background: radial-gradient(ellipse 65% 65% at 8% 90%, #ff9d7a 0%, rgb(255 157 122 / 84.4%) 25%, rgb(255 157 122 / 50%) 50%, rgb(255 157 122 / 15.6%) 75%, rgb(255 157 122 / 0%) 100%), radial-gradient(ellipse 60% 60% at 90% 12%, #ffa6cf 0%, rgb(255 166 207 / 84.4%) 25%, rgb(255 166 207 / 50%) 50%, rgb(255 166 207 / 15.6%) 75%, rgb(255 166 207 / 0%) 100%), radial-gradient(ellipse 55% 55% at 25% 8%, #ffe88a 0%, rgb(255 232 138 / 84.4%) 25%, rgb(255 232 138 / 50%) 50%, rgb(255 232 138 / 15.6%) 75%, rgb(255 232 138 / 0%) 100%), radial-gradient(ellipse 50% 50% at 95% 95%, #e8c7ff 0%, rgb(232 199 255 / 84.4%) 25%, rgb(232 199 255 / 50%) 50%, rgb(232 199 255 / 15.6%) 75%, rgb(232 199 255 / 0%) 100%), #ffd9a8;
 }
 .early-sky {
   background: linear-gradient(180deg, #a5d8ff 0%, #d9e8ff 55%, #e9e1fd 66.25%, #fadbef 77.5%, #ffdcc2 100%);
@@ -50,30 +48,38 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<div class="page">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Sherbet stripes</span></li></ol></nav>
-<h1>Sherbet stripes</h1>
+<div class="wash sherbet-stripes" style="--on:#000000">
+<h1 style="--n:15">Sherbet stripes</h1>
 <p class="lead">Repeating diagonal stripes with hard edges.</p>
-<div class="chip big"><div class="sherbet-stripes"></div></div>
-<p><a class="cta" href="../#use-sherbet-stripes">Open in the studio</a></p>
+<div class="row"><a class="cta" href="../#use-sherbet-stripes">Open in the studio</a><button type="button" class="cta" data-copy="css" hidden>Copy CSS</button></div>
+</div>
+<div class="body">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Gallery</a></li><li><span aria-current="page">Sherbet stripes</span></li></ol></nav>
 <h2>CSS</h2>
-<pre tabindex="0" role="region" aria-label="CSS for Sherbet stripes"><code>.sherbet-stripes {
+<pre tabindex="0" role="region" aria-label="CSS for Sherbet stripes"><code id="css">.sherbet-stripes {
   background: repeating-linear-gradient(45deg, #ffe3ec 0%, #ffe3ec 5%, #ffd0b5 5%, #ffd0b5 10%);
 }</code></pre>
 <h2>Colors</h2>
-<ul class="facts"><li><i style="background:#ffe3ec"></i><span><code>#ffe3ec</code> at 0%</span></li>
-<li><i style="background:#ffe3ec"></i><span><code>#ffe3ec</code> at 5%</span></li>
-<li><i style="background:#ffd0b5"></i><span><code>#ffd0b5</code> at 5%</span></li>
-<li><i style="background:#ffd0b5"></i><span><code>#ffd0b5</code> at 10%</span></li></ul>
+<ul class="facts"><li style="--c:#ffe3ec;--t:#000"><code>#ffe3ec</code><br>at 0%</li>
+<li style="--c:#ffe3ec;--t:#000"><code>#ffe3ec</code><br>at 5%</li>
+<li style="--c:#ffd0b5;--t:#000"><code>#ffd0b5</code><br>at 5%</li>
+<li style="--c:#ffd0b5;--t:#000"><code>#ffd0b5</code><br>at 10%</li></ul>
 <h2>Text contrast</h2>
-<p>The lowest contrast is <strong>1.2 to 1</strong> for white text and <strong>14.9 to 1</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
-<h2>More for black text</h2>
-<ul class="swatches">
-<li><div class="chip"><div class="lemon-ice"></div></div><h3><a href="lemon-ice.html">Lemon ice</a></h3></li>
-<li><div class="chip"><div class="apricot"></div></div><h3><a href="apricot.html">Apricot</a></h3></li>
-<li><div class="chip"><div class="early-sky"></div></div><h3><a href="early-sky.html">Early sky</a></h3></li>
-</ul>
+<div class="scores"><p><b>1.2</b> to 1 for white text</p><p><b>14.9</b> to 1 for black text</p></div>
+<p>These are the lowest contrasts anywhere on the gradient. Body text needs 4.5 to 1 and large text needs 3 to 1.</p>
 </div>
+<section aria-labelledby="more">
+<div class="band"><h2 id="more">More for black text</h2></div>
+<ul class="mosaic">
+<li class="fruit-salad" style="grid-column:span 4;--on:#000000"><h3><a href="fruit-salad.html">Fruit salad</a></h3>
+<p>Melon, mango, lime and pink, all ripe at once.</p></li>
+<li class="desert-bloom" style="grid-column:span 4;--on:#000000"><h3><a href="desert-bloom.html">Desert bloom</a></h3>
+<p>Sand and apricot with a pink flowering corner.</p></li>
+<li class="early-sky" style="grid-column:span 4;--on:#000000"><h3><a href="early-sky.html">Early sky</a></h3>
+<p>Light blue that warms at the horizon.</p></li>
+</ul>
+</section>
+<p id="copied" role="status" class="toast"></p>
 </main>
 <footer>
 <p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
@@ -87,5 +93,6 @@
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>
 <script src="../assets/js/connect.js" defer></script>
+<script src="../assets/js/pages.js" defer></script>
 </body>
 </html>
