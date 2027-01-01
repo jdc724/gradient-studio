@@ -1010,7 +1010,8 @@ form {
 }
 /* the invitation would cover controls in the studio, so there it sits under them */
 .app .connect {
-  position: static;
+  position: relative;
+  inset: auto;
   margin: 0 clamp(16px, 2.5vw, 32px) 40px;
 }
 
@@ -1192,7 +1193,8 @@ form {
 /* short screens and high zoom: sit in the page instead of covering it */
 @media (max-height: 480px) {
   .connect {
-    position: static;
+    position: relative;
+    inset: auto;
     margin: 0 16px 24px;
   }
 }

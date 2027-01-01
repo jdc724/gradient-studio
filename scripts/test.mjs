@@ -42,6 +42,13 @@ try {
   const focused = () => page.evaluate(() => document.activeElement.id);
   const tab = (name) => page.click(`#tab-${name}`);
   await page.goto(`${url}#use-mulberry`);
+  const inside = await page.evaluate(() => {
+    const [box, close] = ['connect', 'connect-close'].map((id) =>
+      document.getElementById(id).getBoundingClientRect(),
+    );
+    return close.top >= box.top && close.bottom <= box.bottom && box.top >= innerHeight;
+  });
+  assert.ok(inside, 'the invitation sits below the studio, with its close button in it');
   await page.focus('#connect-close');
   await page.keyboard.press('Enter');
   assert.ok(await page.isHidden('#connect'), 'the invitation closes from the keyboard');
