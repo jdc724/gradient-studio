@@ -1,0 +1,27 @@
+name: Report a problem
+description: Something is broken or hard to use
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected instead. If it's about one gradient, paste its CSS or link.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Accessibility barrier
+        - Wrong or broken CSS
+        - Something does not work
+        - Wrong or outdated information
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device and any assistive technology
+      placeholder: Edge on Windows with NVDA

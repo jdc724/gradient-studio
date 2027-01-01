@@ -1,0 +1,87 @@
+# Gradient Studio
+
+[![Checks](https://github.com/jdc724/gradient-studio/actions/workflows/checks.yml/badge.svg)](https://github.com/jdc724/gradient-studio/actions/workflows/checks.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-1a1a1a)](LICENSE)
+[![Gallery: CC BY 4.0](https://img.shields.io/badge/gallery-CC%20BY%204.0-1a1a1a)](LICENSE-CONTENT)
+
+Design gradients and export CSS, with a check that text on them stays readable.
+
+![The studio. A berry red to violet gradient fills the left side, above its color bar and CSS. Controls for shape and colors are on the right.](assets/img/screenshot-studio.png)
+
+## What it does
+
+- **Makes every CSS gradient shape.** Linear, radial and conic, with up to 12 colors, opacity, hard edges and repeats.
+- **Keeps colors vivid.** Blend in OKLCH, OKLab or sRGB, and take the short or long way around the color wheel.
+- **Checks text contrast.** See the lowest contrast anywhere on the gradient and where text fails, then adjust the colors until it passes.
+- **Writes clean CSS.** Copy or download a class, a custom property or the value, with a close match for older browsers.
+- **Opens CSS you already have.** Paste a gradient to edit it.
+- **Keeps your work private.** There are no accounts or analytics, and gradients stay in the browser.
+
+| Text contrast | Gallery |
+| --- | --- |
+| ![A sunset gradient with black text. A striped line under the color bar marks where the text is too faint, and a button offers to adjust the colors.](assets/img/screenshot-contrast.png) | ![The gallery, with gradients sorted by the text color that stays readable on them](assets/img/screenshot-gallery.png) |
+
+## Run it
+
+You need [Node.js](https://nodejs.org/) 20 or later.
+
+```sh
+npm start          # http://127.0.0.1:8080/
+```
+
+There is nothing to install for that. To put it online, copy the files to any web server, or turn on GitHub Pages for the `main` branch. If the address isn't the one in [`site.json`](site.json), change it there and run `npm run build`. You can also replace or remove the `connect` message in that file.
+
+## The CSS it writes
+
+```css
+.mulberry {
+  background: linear-gradient(120deg, #a61e4d 0%, #902792 50%, #7c31af 75%, #5f3dc4 100%);
+  background: linear-gradient(120deg in oklch, #a61e4d 0%, #5f3dc4 100%);
+}
+```
+
+Older browsers use the first line, which has extra colors where they are needed to match the second. Browsers from Chrome 111, Safari 16.2 and Firefox 127 on use the second.
+
+## Development
+
+The site is plain HTML, CSS and JavaScript with no framework. A small Node script generates the gallery and guide pages.
+
+```sh
+npm install
+npm run build      # refresh generated pages after editing content
+npm run validate   # gallery contrast, CSS writing and reading, internal links
+npm test           # features, color accuracy and accessibility, in a real browser
+```
+
+```text
+index.html             The app
+assets/js/gradient.js  Color math, CSS writing and reading, contrast checks
+assets/js/data.js      Gallery gradients
+assets/js/app.js       The studio and saved gradients
+scripts/guide.mjs      Guide
+gallery/, guide/       Generated pages
+scripts/               Build, checks and tests
+site.json              Site address and last-updated date
+```
+
+`npm run validate` writes 2,000 made-up gradients as CSS and reads them back. It also fails if a gallery gradient doesn't reach 4.5 to 1 with its text color. `npm test` compares the contrast math with the colors Chromium paints.
+
+## Accessibility
+
+The target is WCAG 2.1 AA. Everything that can be done by dragging can also be done with form controls and a keyboard. Every change is tested with [axe-core](https://github.com/dequelabs/axe-core) at desktop and phone widths, in light and dark themes. Automated tests can't find every barrier, so please [report any you meet](https://github.com/jdc724/gradient-studio/issues/new/choose).
+
+The sample text on the preview can be hard to read on purpose, because it shows how a gradient performs. The same result is always given in words beside it.
+
+## Privacy
+
+Gradients are saved in the browser's local storage. They aren't sent anywhere, don't follow you to another device, and are lost if browser data is cleared. Shared links hold the gradient after the `#`, which browsers don't send to the server. Fonts load from the same site.
+
+## Contributing
+
+Corrections and new gradients are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License and credits
+
+Code is under the [MIT License](LICENSE). Gallery and guide content, meaning `assets/js/data.js`, `scripts/guide.mjs` and the pages generated from them, is under [CC BY 4.0](LICENSE-CONTENT). To credit it: "Gradient Studio by jdc724, CC BY 4.0", with a link to this repository. CSS you make in the studio is yours.
+
+The OKLab color space is by [Björn Ottosson](https://bottosson.github.io/posts/oklab/). The typeface is [Public Sans](https://public-sans.digital.gov/) (SIL Open Font License). The photo of John Corbin isn't covered by either license.

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- seo:start -->
+<title>Gradient Studio: Design CSS Gradients With Readable Text</title>
+<meta name="description" content="Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.">
+<link rel="canonical" href="https://jdc724.github.io/gradient-studio/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gradient Studio">
+<meta property="og:title" content="Gradient Studio: Design CSS Gradients With Readable Text">
+<meta property="og:description" content="Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.">
+<meta property="og:url" content="https://jdc724.github.io/gradient-studio/">
+<meta property="og:image" content="https://jdc724.github.io/gradient-studio/assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","inLanguage":"en"},{"@type":"WebApplication","name":"Gradient Studio","url":"https://jdc724.github.io/gradient-studio/","description":"Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://jdc724.github.io/gradient-studio/assets/img/social-card.png","dateModified":"2027-01-01"}]}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to main content</a>
+<header>
+<a class="brand" href="./">Gradient Studio</a>
+<nav aria-label="Main"><ul>
+<li><a href="#studio">Studio</a></li><li><a href="#saved">Saved</a></li><li><a href="gallery/">Gallery</a></li><li><a href="guide/">Guide</a></li>
+</ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p class="page">The studio needs JavaScript. The <a href="gallery/">gallery</a> works without it, with CSS to copy for every gradient.</p></noscript>
+<section id="v-studio" aria-labelledby="h-studio">
+<div class="stage">
+<div class="view" id="view" role="img" aria-label="Gradient preview"><div class="paint" id="paint"></div>
+<div class="sample" id="sample"><p>Sample heading</p><p>Body text at 16 pixels, to see how words sit on this gradient.</p></div>
+<svg id="aim" aria-hidden="true"><line class="o"/><line class="i"/><circle class="o" r="13"/><circle class="i" r="13"/></svg></div>
+<div class="bench">
+<div class="track" id="track"><div class="bar" id="bar"></div><div class="ends"><div id="pins"></div></div></div>
+<svg class="strip" id="strip" viewBox="0 0 401 10" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hatch" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="3" height="10"/></pattern></defs><g id="bands"></g></svg>
+<p class="key" id="key"></p>
+</div>
+<section class="out" aria-labelledby="h-css">
+<div class="row sp"><h2 id="h-css">CSS</h2><div class="row"><button type="button" id="undo"><span class="vh">Undo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" id="redo"><span class="vh">Redo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button><button type="button" id="copy" class="go">Copy CSS</button></div></div>
+<pre id="css" tabindex="0" role="region" aria-label="CSS code"><code id="code"></code></pre>
+</section>
+</div>
+<div class="panel">
+<h1 id="h-studio" tabindex="-1">Design a gradient</h1>
+<div class="row"><button type="button" id="import">Open CSS</button><button type="button" id="random">Surprise me</button></div>
+<section aria-labelledby="h-shape"><h2 id="h-shape">Shape</h2>
+<fieldset class="seg"><legend class="vh">Type</legend>
+<label><input type="radio" name="type" value="linear"><span>Linear</span></label><label><input type="radio" name="type" value="radial"><span>Radial</span></label><label><input type="radio" name="type" value="conic"><span>Conic</span></label></fieldset>
+<div class="pair" data-for="linear conic"><label for="angle" id="angle-l">Angle in degrees</label><input type="range" id="angle-r" min="0" max="360" step="1" aria-labelledby="angle-l"><input type="number" id="angle" min="0" max="360" step="any"></div>
+<div class="row" data-for="radial"><div class="f"><label for="shape">Outline</label><select id="shape"><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select></div>
+<div class="f"><label for="size">Reaches to</label><select id="size"><option value="farthest-corner">Farthest corner</option><option value="farthest-side">Farthest side</option><option value="closest-corner">Closest corner</option><option value="closest-side">Closest side</option></select></div></div>
+<div class="pair" data-for="radial conic"><label for="x" id="x-l">Center, percent from left</label><input type="range" id="x-r" min="0" max="100" aria-labelledby="x-l"><input type="number" id="x" min="0" max="100" step="any"></div>
+<div class="pair" data-for="radial conic"><label for="y" id="y-l">Center, percent from top</label><input type="range" id="y-r" min="0" max="100" aria-labelledby="y-l"><input type="number" id="y" min="0" max="100" step="any"></div>
+<label class="tick"><input type="checkbox" id="repeat"> Repeat the colors</label>
+</section>
+<section aria-labelledby="h-colors"><h2 id="h-colors" tabindex="-1">Colors</h2>
+<div class="stops-h" aria-hidden="true"><span>Color</span><span>Position %</span><span>Opacity %</span></div>
+<ul id="stops" class="stops"></ul>
+<p class="err" id="stop-err" role="alert"></p>
+<div class="row"><button type="button" id="add">Add a color</button><button type="button" id="flip">Reverse</button><button type="button" id="even">Space evenly</button></div>
+<div class="row"><div class="f"><label for="space">Blend in</label><select id="space" aria-describedby="space-tip"><option value="oklch">OKLCH</option><option value="oklab">OKLab</option><option value="srgb">sRGB</option></select></div>
+<div class="f" id="hue-f"><label for="hue">Path around the color wheel</label><select id="hue"><option value="shorter">Short way</option><option value="longer">Long way</option></select></div></div>
+<p class="mut" id="space-tip"></p>
+</section>
+<section aria-labelledby="h-text"><h2 id="h-text">Text contrast</h2>
+<fieldset class="seg"><legend>Text color</legend>
+<label><input type="radio" name="ink" value="auto"><span>Best</span></label><label><input type="radio" name="ink" value="#ffffff"><span>White</span></label><label><input type="radio" name="ink" value="#000000"><span>Black</span></label><label><input type="radio" name="ink" value="own"><span>Other</span></label></fieldset>
+<div class="row"><div class="f" id="ink-f"><label for="ink-own">Other text color</label><input type="color" id="ink-own"></div>
+<div class="f" id="behind-f"><label for="behind">Color behind the gradient</label><input type="color" id="behind" aria-describedby="behind-tip"><small id="behind-tip" class="mut">Shows through see-through colors. It isn’t part of the CSS.</small></div></div>
+<div id="verdict" class="verdict"></div>
+<div class="row"><button type="button" id="fix"></button></div>
+<label class="tick"><input type="checkbox" id="show"> Show sample text on the preview</label>
+</section>
+<section aria-labelledby="h-export"><h2 id="h-export">Save and export</h2>
+<div class="row"><div class="f"><label for="name">Name</label><input type="text" id="name" maxlength="60" autocomplete="off"></div>
+<div class="f"><label for="format">Write the CSS as</label><select id="format"><option value="class">A class</option><option value="variable">A custom property</option><option value="value">The value only</option></select></div></div>
+<label class="tick" id="fall-f"><input type="checkbox" id="fallback" aria-describedby="fall-tip"> Include a fallback for older browsers</label>
+<p class="mut" id="fall-tip"></p>
+<div class="row"><button type="button" id="save" class="go">Save gradient</button><button type="button" id="save-new">Save as new</button><button type="button" id="download">Download .css</button><button type="button" id="link">Copy link</button></div>
+</section>
+</div>
+</section>
+<section class="page" id="v-saved" aria-labelledby="h-saved" hidden>
+<h1 id="h-saved" tabindex="-1">Saved gradients</h1>
+<p class="lead" id="saved-lead"></p>
+<div class="row"><button type="button" id="all">Download all as CSS</button></div>
+<ul class="swatches" id="saved-list"></ul>
+</section>
+</main>
+<!-- footer:start -->
+<footer>
+<p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
+<p>Updated <time datetime="2027-01-01">January 1, 2027</time>. Gallery gradients are free to reuse with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CSS you make in the studio is yours.</p>
+<nav aria-label="Footer"><ul><li><a href="./">Studio</a></li><li><a href="https://github.com/jdc724/gradient-studio">Source code on GitHub</a></li><li><a href="https://github.com/jdc724/gradient-studio/issues/new/choose">Report a problem</a></li></ul></nav>
+</footer>
+<aside class="connect" id="connect" aria-label="Connect with John Corbin" hidden>
+<img src="assets/img/john-corbin.jpg" alt="John Corbin" width="72" height="72">
+<div><p><strong>Connect with me on LinkedIn!</strong></p>
+<a href="https://www.linkedin.com/in/johnathonc" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>Connect<span class="vh"> with John Corbin on LinkedIn (opens in a new tab)</span></a></div>
+<button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+</aside>
+<script src="assets/js/connect.js" defer></script>
+<!-- footer:end -->
+<dialog id="paste" aria-labelledby="paste-h">
+<div class="row sp"><h2 id="paste-h">Open CSS</h2><button type="button" id="paste-x">Close</button></div>
+<form id="paste-form" novalidate>
+<div class="f"><label for="paste-t">CSS with a gradient in it</label><textarea id="paste-t" rows="6" spellcheck="false" autocapitalize="off" aria-describedby="paste-tip paste-err"></textarea><small id="paste-tip" class="mut">For example: background: linear-gradient(to right, #0b7285, rebeccapurple 60%, #fff)</small><p class="err" id="paste-err" role="alert"></p></div>
+<div class="row"><button type="submit" class="go">Open in the studio</button></div>
+</form>
+</dialog>
+<dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p>This can’t be undone.</p><div class="row"><button type="button" id="ask-no">Keep it</button><button type="button" id="ask-yes" class="go">Delete</button></div></dialog>
+<p id="say" role="status" class="toast"></p>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

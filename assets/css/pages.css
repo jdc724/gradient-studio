@@ -1,0 +1,94 @@
+/* generated gallery and guide pages; loads after app.css */
+.crumbs ol {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  font-size: 15px;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-inline-end: 8px;
+}
+.crumbs a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.page h2 {
+  font-size: 28px;
+}
+.page > h2 {
+  margin-top: 52px;
+}
+.swatches h3 a {
+  color: var(--ink);
+}
+.swatches .chip {
+  display: block;
+}
+.big {
+  height: clamp(220px, 48vh, 520px);
+}
+.cta {
+  display: inline-block;
+  background: var(--acc);
+  color: var(--onacc);
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.cta:hover {
+  text-decoration: underline;
+}
+.prose {
+  max-width: 72ch;
+}
+.prose > * + * {
+  margin-top: 14px;
+}
+.prose h2 {
+  margin-top: 40px;
+}
+.prose ul {
+  list-style: disc;
+  padding-inline-start: 22px;
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.facts i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+}
+.compare {
+  display: grid;
+  gap: 16px;
+}
+.compare div {
+  height: 64px;
+  border-radius: 6px;
+}
+figure {
+  margin: 0;
+}
+figcaption {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.prose .steps {
+  list-style: decimal;
+  padding-inline-start: 22px;
+}

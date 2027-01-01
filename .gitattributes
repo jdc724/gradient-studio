@@ -1,0 +1,7 @@
+* text=auto eol=lf
+gallery/*.html linguist-generated
+guide/*.html linguist-generated
+sitemap.xml linguist-generated
+*.woff2 binary
+*.png binary
+*.jpg binary

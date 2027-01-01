@@ -1,0 +1,303 @@
+// Writes every generated file from assets/js/data.js, scripts/guide.mjs and site.json:
+//   gallery/*.html, guide/index.html, sitemap.xml, 404.html, and the marked blocks in index.html.
+// "npm run build -- --check" fails if output is out of date.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GALLERY, GROUPS } from '../assets/js/data.js';
+import { clean, exportCss, readability, slug } from '../assets/js/gradient.js';
+import { guide, guideCss } from './guide.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const {
+  site: SITE,
+  updated: UPDATED,
+  connect: CONNECT,
+  repository,
+} = JSON.parse(readFileSync(join(ROOT, 'site.json'), 'utf8'));
+const checking = process.argv.includes('--check');
+const NAME = 'Gradient Studio';
+const ABOUT =
+  'Design linear, radial and conic gradients, check that text on them is readable, and copy clean CSS. Free, private and accessible.';
+
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const list = (items, render) => items.map(render).join('\n');
+const jsonLd = (data) =>
+  `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...data }).replace(/</g, '\\u003c')}</script>`;
+const items = GALLERY.map((x) => ({ ...x, slug: slug(x.name), gradient: clean(x.gradient) }));
+
+const seo = ({ title, description, path, base, data }) => `<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${path}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c1c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}assets/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words Gradient Studio on a berry red to violet gradient">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">
+${jsonLd(data)}`;
+
+// Floating invitation. It stays hidden unless connect.js runs, so it can always be closed.
+const connect = (base) =>
+  CONNECT
+    ? `
+<aside class="connect" id="connect" aria-label="Connect with ${esc(CONNECT.name)}" hidden>
+<img src="${base}${CONNECT.photo}" alt="${esc(CONNECT.name)}" width="72" height="72">
+<div><p><strong>${esc(CONNECT.message)}</strong></p>
+<a href="${esc(CONNECT.url)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>${esc(CONNECT.button)}<span class="vh"> with ${esc(CONNECT.name)} on LinkedIn (opens in a new tab)</span></a></div>
+<button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+</aside>
+<script src="${base}assets/js/connect.js" defer></script>`
+    : '';
+const footer = (base) => `<footer>
+<p>Your gradients stay in this browser. There are no accounts, and nothing you make is sent anywhere.</p>
+<p>Updated <time datetime="${UPDATED}">${new Date(UPDATED + 'T12:00:00Z').toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</time>. Gallery gradients are free to reuse with credit under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CSS you make in the studio is yours.</p>
+<nav aria-label="Footer"><ul><li><a href="${base || './'}">Studio</a></li><li><a href="${repository}">Source code on GitHub</a></li><li><a href="${repository}/issues/new/choose">Report a problem</a></li></ul></nav>
+</footer>${connect(base)}`;
+
+function page({ title, description, path, heading, lead, main, css, crumbs, section }) {
+  const base = '../';
+  const trail = [['Home', '', base], ...crumbs];
+  const data = {
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: heading,
+        description,
+        url: SITE + path,
+        inLanguage: 'en',
+        dateModified: UPDATED,
+        isPartOf: { '@type': 'WebSite', name: NAME, url: SITE },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: trail.map(([name, to], i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name,
+          item: SITE + to,
+        })),
+      },
+    ],
+  };
+  const current = (s) => (s === section ? ` aria-current="${path.endsWith('/') ? 'page' : 'true'}"` : '');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+${seo({ title, description, path, base, data })}
+<link rel="stylesheet" href="${base}assets/css/app.css">
+<link rel="stylesheet" href="${base}assets/css/pages.css">
+<style>
+${css}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<a class="brand" href="${base}">Gradient Studio</a>
+<nav aria-label="Main"><ul>
+<li><a href="${base}#studio">Studio</a></li><li><a href="${base}#saved">Saved</a></li><li><a href="${base}gallery/"${current('gallery')}>Gallery</a></li><li><a href="${base}guide/"${current('guide')}>Guide</a></li>
+</ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<div class="page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol>${trail.map(([name, , href], i) => `<li>${i < trail.length - 1 ? `<a href="${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`}</li>`).join('')}</ol></nav>
+<h1>${esc(heading)}</h1>
+<p class="lead">${esc(lead)}</p>
+${main}
+</div>
+</main>
+${footer(base)}
+</body>
+</html>
+`;
+}
+
+/* ---------- pages ---------- */
+const out = new Map();
+const cssOf = (x) => exportCss(x.gradient, { name: x.name });
+const ratio = (n) => `${(Math.floor(n * 10) / 10).toFixed(1)} to 1`;
+
+out.set(
+  'gallery/index.html',
+  page({
+    title: 'Gradient Gallery: 24 CSS Gradients With Checked Contrast | Gradient Studio',
+    description: `${items.length} CSS gradients to copy or edit, sorted by the text color that stays readable on them.`,
+    path: 'gallery/',
+    heading: 'Gradient gallery',
+    lead: 'Sorted by the text color that stays readable on every part of the gradient.',
+    section: 'gallery',
+    crumbs: [['Gallery', 'gallery/']],
+    css: items.map(cssOf).join('\n'),
+    main: list(
+      GROUPS,
+      (group) => `<h2 id="${group.id}">${group.name}</h2>
+<p>${group.summary}</p>
+<ul class="swatches">
+${list(
+  items.filter((x) => x.group === group.id),
+  (x) =>
+    `<li><div class="chip"><div class="${x.slug}"></div></div><h3><a href="${x.slug}.html">${esc(x.name)}</a></h3><p>${esc(x.summary)}</p></li>`,
+)}
+</ul>`,
+    ),
+  }),
+);
+for (const x of items) {
+  const group = GROUPS.find((k) => k.id === x.group);
+  const near = items.filter((y) => y.group === x.group && y !== x);
+  const at = items.filter((y) => y.group === x.group).indexOf(x);
+  const more = [0, 1, 2].map((i) => near[(at + i) % near.length]);
+  const score = (text) => ratio(readability(x.gradient, text).lowest);
+  const clear = x.gradient.stops.some((s) => s.alpha < 100);
+  out.set(
+    `gallery/${x.slug}.html`,
+    page({
+      title: `${x.name}: CSS ${x.gradient.type[0].toUpperCase() + x.gradient.type.slice(1)} Gradient | Gradient Studio`,
+      description: `${x.summary} Copy the CSS for this ${x.gradient.type} gradient or edit it in the studio.`,
+      path: `gallery/${x.slug}.html`,
+      heading: x.name,
+      lead: x.summary,
+      section: 'gallery',
+      crumbs: [
+        ['Gallery', 'gallery/', './'],
+        [x.name, `gallery/${x.slug}.html`],
+      ],
+      css: [x, ...more].map(cssOf).join('\n'),
+      main: `<div class="chip big"><div class="${x.slug}"></div></div>
+<p><a class="cta" href="../#use-${x.slug}">Open in the studio</a></p>
+<h2>CSS</h2>
+<pre tabindex="0" role="region" aria-label="CSS for ${esc(x.name)}"><code>${esc(cssOf(x))}</code></pre>
+<h2>Colors</h2>
+<ul class="facts">${inFacts(x)}</ul>
+<h2>Text contrast</h2>
+<p>${clear ? 'Over a white page, the' : 'The'} lowest contrast is <strong>${score('#ffffff')}</strong> for white text and <strong>${score('#000000')}</strong> for black text. Body text needs 4.5 to 1 and large text needs 3 to 1.${group.text ? '' : ' This one is best kept for decoration.'}</p>
+<h2>More ${group.name[0].toLowerCase() + group.name.slice(1)}</h2>
+<ul class="swatches">
+${list(more, (y) => `<li><div class="chip"><div class="${y.slug}"></div></div><h3><a href="${y.slug}.html">${esc(y.name)}</a></h3></li>`)}
+</ul>`,
+    }),
+  );
+}
+function inFacts(x) {
+  return list(
+    x.gradient.stops,
+    (s) =>
+      `<li><i style="background:${s.color}"></i><span><code>${s.color}</code> at ${s.at}%${s.alpha < 100 ? `, ${s.alpha}% opacity` : ''}</span></li>`,
+  );
+}
+out.set(
+  'guide/index.html',
+  page({
+    title: 'How to Make CSS Gradients With Readable Text | Gradient Studio',
+    description:
+      'How to choose a gradient shape, blend colors without gray in the middle, and keep text on a gradient readable.',
+    path: 'guide/',
+    heading: 'Guide',
+    lead: 'How the studio works, and how to keep text readable on a gradient.',
+    section: 'guide',
+    crumbs: [['Guide', 'guide/']],
+    css: guideCss,
+    main: `<div class="prose">\n${guide}\n</div>`,
+  }),
+);
+out.set(
+  '404.html',
+  `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | Gradient Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="${SITE}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${SITE}assets/css/app.css">
+<link rel="stylesheet" href="${SITE}assets/css/pages.css">
+</head>
+<body>
+<main class="page">
+<h1>Page not found</h1>
+<p class="lead">The page may have moved. The studio links to everything.</p>
+<p><a class="cta" href="${SITE}">Open the studio</a></p>
+</main>
+</body>
+</html>
+`,
+);
+out.set(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${list(['', 'gallery/', 'guide/', ...items.map((x) => `gallery/${x.slug}.html`)], (p) => `<url><loc>${SITE}${p}</loc><lastmod>${UPDATED}</lastmod></url>`)}
+</urlset>
+`,
+);
+let index = readFileSync(join(ROOT, 'index.html'), 'utf8');
+const fill = (name, html) => {
+  index = index.replace(
+    new RegExp(`(<!-- ${name}:start -->\\n)[\\s\\S]*?(<!-- ${name}:end -->)`),
+    (_, a, b) => `${a}${html}\n${b}`,
+  );
+};
+fill(
+  'seo',
+  seo({
+    title: 'Gradient Studio: Design CSS Gradients With Readable Text',
+    description: ABOUT,
+    path: '',
+    base: '',
+    data: {
+      '@graph': [
+        { '@type': 'WebSite', name: NAME, url: SITE, inLanguage: 'en' },
+        {
+          '@type': 'WebApplication',
+          name: NAME,
+          url: SITE,
+          description: ABOUT,
+          applicationCategory: 'DesignApplication',
+          operatingSystem: 'Any',
+          browserRequirements: 'Requires JavaScript',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          image: `${SITE}assets/img/social-card.png`,
+          dateModified: UPDATED,
+        },
+      ],
+    },
+  }),
+);
+fill('footer', footer(''));
+out.set('index.html', index);
+
+/* ---------- write or check ---------- */
+const stale = [];
+for (const [file, text] of out) {
+  const path = join(ROOT, file);
+  if (existsSync(path) && readFileSync(path, 'utf8') === text) continue;
+  stale.push(file);
+  if (checking) continue;
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, text);
+}
+const extra = existsSync(join(ROOT, 'gallery'))
+  ? readdirSync(join(ROOT, 'gallery'))
+      .map((f) => `gallery/${f}`)
+      .filter((f) => !out.has(f))
+  : [];
+if (extra.length) console.error(`Not generated any more, delete these: ${extra.join(', ')}`);
+if (checking && (stale.length || extra.length)) {
+  if (stale.length) console.error(`Out of date, run "npm run build": ${stale.join(', ')}`);
+  process.exit(1);
+}
+console.log(checking ? 'Generated pages are up to date.' : `Wrote ${stale.length} of ${out.size} files.`);

@@ -1,0 +1,12 @@
+{
+  "site": "https://jdc724.github.io/gradient-studio/",
+  "repository": "https://github.com/jdc724/gradient-studio",
+  "updated": "2027-01-01",
+  "connect": {
+    "message": "Connect with me on LinkedIn!",
+    "button": "Connect",
+    "name": "John Corbin",
+    "photo": "assets/img/john-corbin.jpg",
+    "url": "https://www.linkedin.com/in/johnathonc"
+  }
+}
