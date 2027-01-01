@@ -146,6 +146,12 @@ for (const file of files) {
     html.match(/<meta name="description" content="(.*?)"/)[1].length <= 175,
     `${file}: description is too long`,
   );
+  // Things WAVE reports that axe does not.
+  need(!/<h[1-6][^>]*>\s*<\/h[1-6]>/.test(html), `${file}: empty heading`);
+  need(!/<(a|button)[^>]* title=/.test(html), `${file}: a title repeats the name of a control`);
+  need(!html.includes('<noscript'), `${file}: noscript`);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
+    need(html.includes(`id="${id}"`), `${file}: no target on the page for #${id}`);
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g))
     JSON.parse(json);
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -161,7 +167,7 @@ for (const file of files) {
         ? readFileSync(join(ROOT, target), 'utf8').includes(`id="${hash}"`)
         : hash.startsWith('use-')
           ? slugs.has(hash.slice(4))
-          : ['main', 'studio', 'saved'].includes(hash);
+          : html.includes(`id="${hash}"`) || ['studio', 'saved'].includes(hash);
     need(known, `${file}: nothing at ${href}`);
   }
 }

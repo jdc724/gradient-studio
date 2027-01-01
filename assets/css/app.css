@@ -280,11 +280,29 @@ button svg {
   justify-content: space-between;
 }
 
+/* the links in the header go to these, and the whole page should be in sight when they do */
+#studio,
+#saved {
+  scroll-margin-top: 100vh;
+}
+/* names of icon buttons, on hover and keyboard focus */
+.tip {
+  position: fixed;
+  z-index: 7;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 /* studio */
 .app {
   --panel: 420px;
 }
-#v-studio {
+#studio {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--panel);
 }
@@ -595,7 +613,7 @@ button svg {
 .solo #aim {
   display: none !important;
 }
-.solo #v-studio {
+.solo #studio {
   display: block;
 }
 
@@ -628,7 +646,7 @@ button svg {
   padding: 20px clamp(20px, 5vw, 72px);
   color: var(--ink-on);
 }
-.mock-hero p:first-child {
+.mock-hero div:first-child {
   font-size: clamp(30px, 4.6vw, 68px);
   font-weight: 800;
   line-height: 1.02;
@@ -710,8 +728,6 @@ legend {
 .seg input:checked + span {
   background: var(--acc);
   color: var(--onacc);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .seg input:focus-visible + span {
   outline: 3px solid var(--acc);
@@ -1025,7 +1041,7 @@ form {
     flex-wrap: wrap;
     padding: 8px clamp(16px, 2.5vw, 32px);
   }
-  #v-studio {
+  #studio {
     display: block;
   }
   .stage {

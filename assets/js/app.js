@@ -311,6 +311,12 @@ function drawContrast() {
 const options = () => ({ name: store.name, format: store.format, fallback: store.fallback });
 
 /* The preview runs the same CSS that the studio exports, including its motion. */
+function average(gradient) {
+  const pixels = toPixels(gradient, 12, 12);
+  const sum = [0, 0, 0];
+  pixels.forEach((v, i) => i % 4 < 3 && (sum[i % 4] += v));
+  return rgbToHex(sum.map((v) => v / 144 / 255));
+}
 let trying = false;
 let playing = true;
 const sheet = document.head.appendChild(document.createElement('style'));
@@ -318,6 +324,9 @@ function drawView() {
   const css = exportCss(g, { name: 'on-show' });
   if (sheet.textContent !== css) sheet.textContent = css;
   const text = ink();
+  // A plain color under the gradient: its average, so that nothing shows or measures as white on white.
+  const clear = g.type !== 'mesh' && g.stops.some((s) => s.alpha < 100);
+  $('view').style.backgroundColor = clear || inText() ? store.behind : average(g);
   const target = inText() ? $('poster-name') : trying ? $('mock-hero') : $('paint');
   for (const el of [$('poster-name'), $('mock-hero'), $('paint')])
     el.classList.toggle('on-show', el === target);
@@ -346,7 +355,6 @@ function drawView() {
   const moves = motionOf(g) !== 'none' && !calm.matches;
   $('play').hidden = !moves;
   $('play-t').textContent = playing ? 'Pause motion' : 'Play motion';
-  $('play').title = $('play-t').textContent;
   $('play-i').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M7 4v16l13-8z');
   $('aim').style.display = mock || inText() || (moves && playing) ? 'none' : '';
   drawAim();
@@ -602,7 +610,7 @@ const FILM = [...GALLERY].sort((a, b) => (b.gradient.type === 'mesh') - (a.gradi
 function drawFilm() {
   $('film').innerHTML = FILM.map(
     (x, i) =>
-      `<button type="button" tabindex="${i ? -1 : 0}" data-i="${i}" title="${esc(x.name)}"><span class="vh">${esc(x.name)}</span></button>`,
+      `<button type="button" tabindex="${i ? -1 : 0}" data-i="${i}"><span class="vh">${esc(x.name)}</span></button>`,
   ).join('');
   [...$('film').children].forEach((b, i) => paintOn(b, clean(FILM[i].gradient)));
 }
@@ -662,7 +670,7 @@ function route(moveFocus) {
   const hash = location.hash.slice(1);
   const view = hash === 'saved' ? 'saved' : 'studio';
   for (const v of ['studio', 'saved']) {
-    $(`v-${v}`).hidden = v !== view;
+    $(v).hidden = v !== view;
     const link = document.querySelector(`header a[href="#${v}"]`);
     if (v === view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -727,6 +735,39 @@ on('film', 'keydown', (e) => {
   rove(b);
   b.focus();
 });
+// Shows the name of an icon button. It stays while the pointer is on it, and Escape hides it.
+{
+  const tip = $('tip');
+  let shown = null;
+  const hide = () => {
+    shown = null;
+    tip.hidden = true;
+  };
+  const place = () => {
+    if (!shown) return;
+    const at = shown.getBoundingClientRect();
+    const below = shown.closest('.tools');
+    tip.style.left = `${Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, at.left + at.width / 2 - tip.offsetWidth / 2))}px`;
+    tip.style.top = `${below ? at.bottom : at.top - tip.offsetHeight}px`;
+  };
+  const show = (e) => {
+    const button = e.target.closest?.('.tools button, .film button');
+    const name = button?.querySelector('.vh')?.textContent;
+    if (!name || (e.type === 'focusin' && !button.matches(':focus-visible'))) return;
+    shown = button;
+    tip.textContent = name;
+    tip.hidden = false;
+    place();
+  };
+  const leave = (e) => shown && !shown.contains(e.relatedTarget) && !tip.contains(e.relatedTarget) && hide();
+  addEventListener('pointerover', show);
+  addEventListener('focusin', show);
+  addEventListener('pointerout', leave);
+  addEventListener('focusout', hide);
+  addEventListener('click', hide);
+  addEventListener('scroll', place, true);
+  addEventListener('keydown', (e) => e.key === 'Escape' && hide());
+}
 on('try', 'click', () => {
   trying = !trying;
   drawView();
@@ -1006,7 +1047,7 @@ on('view', 'dblclick', (e) => {
     whole(((e.clientY - box.top) / box.height) * 100),
   );
 });
-new ResizeObserver(() => $('v-studio').hidden || drawView()).observe($('view'));
+new ResizeObserver(() => $('studio').hidden || drawView()).observe($('view'));
 
 on('png', 'click', () => {
   const [w, h] = $('pixels').value.split('x').map(Number);
@@ -1076,7 +1117,7 @@ on('save-new', 'click', () => save(true));
 on('undo', 'click', () => step(past, future, 'Undone'));
 on('redo', 'click', () => step(future, past, 'Redone'));
 addEventListener('keydown', (e) => {
-  if (!(e.ctrlKey || e.metaKey) || e.altKey || $('v-studio').hidden || document.querySelector('dialog[open]'))
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || $('studio').hidden || document.querySelector('dialog[open]'))
     return;
   // Text boxes keep their own undo.
   if (e.target.matches('input:not([type=range], [type=radio], [type=checkbox], [type=color]), textarea'))

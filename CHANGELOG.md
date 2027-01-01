@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 (2027-01-01)
+
+- Fixed an empty heading and other items reported by WAVE
+- Icon buttons show their names on hover and keyboard focus
+
 ## 2.0.0 (2027-01-01)
 
 - New design: the gradient fills the screen, with its name in letters that stretch to fit

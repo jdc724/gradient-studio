@@ -230,6 +230,13 @@ try {
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
   assert.equal(await page.inputValue('#name'), 'Velvet rope', 'the gallery strip works from the keyboard');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(100);
+  assert.ok(await page.isVisible('#tip'), 'icon buttons show their name on keyboard focus');
+  await page.keyboard.press('Escape');
+  assert.ok(await page.isHidden('#tip'), 'Escape hides the name');
+  await page.hover('#solo');
+  assert.equal(await page.innerText('#tip'), 'Hide controls');
   await page.click('#solo');
   assert.ok(await page.isHidden('#panel'));
   await page.keyboard.press('Escape');

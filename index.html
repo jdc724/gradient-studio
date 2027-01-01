@@ -34,25 +34,26 @@
 </ul></nav>
 </header>
 <main id="main" tabindex="-1">
-<noscript><p class="page">The studio needs JavaScript. The <a href="gallery/">gallery</a> works without it, with CSS to copy for every gradient.</p></noscript>
-<section id="v-studio" aria-labelledby="h-studio">
+<p class="page" id="no-js">The studio needs JavaScript. The <a href="gallery/">gallery</a> works without it, with CSS to copy for every gradient.</p>
+<script>document.getElementById('no-js').remove()</script>
+<section id="studio" aria-labelledby="h-studio">
 <h1 id="h-studio" class="vh" tabindex="-1">Design a gradient</h1>
 <div class="stage">
 <div class="view" id="view">
 <div id="picture" role="img" aria-label="Gradient preview">
 <div class="paint" id="paint"></div>
 <canvas id="fails" hidden></canvas>
-<div class="poster" id="poster"><p id="poster-name"></p><p id="poster-text">Small text needs the most contrast. This line is 16 pixels.</p></div>
-<div class="mock" id="mock" hidden><div class="mock-top"><b>Fernway</b><span>Plans</span><span>Stories</span><span>Help</span></div><div class="mock-hero" id="mock-hero"><p>Good mornings start outside</p><p>Short walks near you, mapped by people who live there.</p><b>Find a walk</b></div><div class="mock-row"><div><i id="mock-a"></i><b>Under an hour</b><span>Loops for a lunch break</span></div><div><i id="mock-b"></i><b>Step-free</b><span>Paved and level all the way</span></div><div><i id="mock-c"></i><b>By the water</b><span>Rivers, lakes and harbors</span></div></div></div>
+<div class="poster" id="poster"><div id="poster-name"></div><div id="poster-text">Small text needs the most contrast. This line is 16 pixels.</div></div>
+<div class="mock" id="mock" hidden><div class="mock-top"><b>Fernway</b><span>Plans</span><span>Stories</span><span>Help</span></div><div class="mock-hero" id="mock-hero"><div>Good mornings start outside</div><div>Short walks near you, mapped by people who live there.</div><b>Find a walk</b></div><div class="mock-row"><div><i id="mock-a"></i><b>Under an hour</b><span>Loops for a lunch break</span></div><div><i id="mock-b"></i><b>Step-free</b><span>Paved and level all the way</span></div><div><i id="mock-c"></i><b>By the water</b><span>Rivers, lakes and harbors</span></div></div></div>
 </div>
 <svg id="aim" aria-hidden="true"></svg>
 <div class="tools" role="group" aria-label="Preview">
 <button type="button" id="random">Surprise me</button>
-<button type="button" id="undo" title="Undo"><span class="vh">Undo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
-<button type="button" id="redo" title="Redo"><span class="vh">Redo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button type="button" id="undo"><span class="vh">Undo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button type="button" id="redo"><span class="vh">Redo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5M20 10H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button type="button" id="play" hidden><span class="vh" id="play-t">Pause motion</span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-i" d="M8 5v14M16 5v14"/></svg></button>
-<button type="button" id="try" aria-pressed="false" title="Show on a web page"><span class="vh">Show on a web page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18"/></svg></button>
-<button type="button" id="solo" aria-pressed="false" title="Hide controls"><span class="vh">Hide controls</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button type="button" id="try" aria-pressed="false"><span class="vh">Show on a web page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18"/></svg></button>
+<button type="button" id="solo" aria-pressed="false"><span class="vh">Hide controls</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 </div>
 <div class="dock" id="dock">
@@ -128,7 +129,7 @@
 </div>
 <button type="button" id="unsolo" hidden>Show controls</button>
 </section>
-<section class="page wide" id="v-saved" aria-labelledby="h-saved" hidden>
+<section class="page wide" id="saved" aria-labelledby="h-saved" hidden>
 <h1 id="h-saved" tabindex="-1">Saved</h1>
 <p class="lead" id="saved-lead"></p>
 <div class="row"><button type="button" id="all">Download all as CSS</button></div>
@@ -156,7 +157,8 @@
 <div class="row"><button type="submit" class="go">Open in the studio</button></div>
 </form>
 </dialog>
-<dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p>This can’t be undone.</p><div class="row"><button type="button" id="ask-no">Keep it</button><button type="button" id="ask-yes" class="go">Delete</button></div></dialog>
+<dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h">Delete this gradient?</h2><p>This can’t be undone.</p><div class="row"><button type="button" id="ask-no">Keep it</button><button type="button" id="ask-yes" class="go">Delete</button></div></dialog>
+<div id="tip" class="tip" aria-hidden="true" hidden></div>
 <p id="say" role="status" class="toast"></p>
 <script type="module" src="assets/js/app.js"></script>
 </body>
