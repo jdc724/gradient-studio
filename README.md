@@ -53,7 +53,7 @@ The site is plain HTML, CSS and JavaScript with no framework. A small Node scrip
 ```sh
 npm install
 npm start          # http://127.0.0.1:8080/
-npm run build      # refresh generated pages after editing content
+npm run build      # refresh generated pages after editing content, styles or scripts
 npm run validate   # gallery contrast, CSS writing and reading, internal links
 npm test           # features, color accuracy and accessibility, in a real browser
 ```

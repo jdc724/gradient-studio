@@ -156,7 +156,8 @@ for (const file of files) {
     JSON.parse(json);
   for (const [, href] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^https?:/.test(href)) continue;
-    const [path, hash] = href.split('#');
+    const [address, hash] = href.split('#');
+    const path = address.split('?')[0];
     let target = path ? normalize(join(dirname(file), path)) : file;
     if (target.endsWith('/') || target === '.' || target === dirname(file))
       target = join(target, 'index.html');

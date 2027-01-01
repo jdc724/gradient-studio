@@ -16,6 +16,11 @@ const problems = [];
 async function open(options) {
   const context = await browser.newContext({ reducedMotion: 'reduce', ...options });
   const page = await context.newPage();
+  // Every script and stylesheet must carry a fingerprint, or an old cached copy could meet a new page.
+  page.on('request', (r) => {
+    if (/assets\/(css|js)\/[^?]*$/.test(r.url()) && r.url().startsWith(url))
+      problems.push(`No fingerprint: ${r.url()}`);
+  });
   page.on('pageerror', (e) => problems.push(`Script error: ${e.message}`));
   return page;
 }

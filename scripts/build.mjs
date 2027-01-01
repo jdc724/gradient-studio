@@ -1,6 +1,7 @@
 // Writes every generated file from assets/js/data.js, scripts/guide.mjs and site.json:
 //   gallery/*.html, guide/index.html, sitemap.xml, 404.html, and the marked blocks in index.html.
 // "npm run build -- --check" fails if output is out of date.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -328,6 +329,22 @@ fill(
 );
 fill('footer', footer(''));
 out.set('index.html', index);
+
+/* ---------- versions ---------- */
+// Adds a fingerprint to each script and stylesheet address, so a page never runs with an old copy from the cache.
+const mark = createHash('sha256');
+for (const dir of ['assets/css', 'assets/js'])
+  for (const f of readdirSync(join(ROOT, dir)).sort())
+    mark.update(readFileSync(join(ROOT, dir, f), 'utf8').replace(/\r\n/g, '\n'));
+const version = mark.digest('hex').slice(0, 10);
+for (const [file, text] of out)
+  out.set(
+    file,
+    text
+      .replace(/(assets\/(?:css|js)\/[\w-]+\.(?:css|js))(?:\?v=\w+)?(?=")/g, `$1?v=${version}`)
+      // In the import map, the names on the left stay as app.js writes them.
+      .replace(/("\.\/assets\/js\/[\w-]+\.js)\?v=\w+(":)/g, '$1$2'),
+  );
 
 /* ---------- write or check ---------- */
 const stale = [];
