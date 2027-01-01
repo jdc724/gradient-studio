@@ -6,7 +6,9 @@
 
 Design gradients and export CSS, with a check that text on them stays readable.
 
-![The studio. A berry red to violet gradient fills the left side, above its color bar and CSS. Controls for shape and colors are on the right.](assets/img/screenshot-studio.png)
+**[Open Gradient Studio](https://jdc724.github.io/gradient-studio/)** · [Browse the gallery](https://jdc724.github.io/gradient-studio/gallery/) · [Guide](https://jdc724.github.io/gradient-studio/guide/)
+
+[![The studio. A berry red to violet gradient fills the left side, above its color bar and CSS. Controls for shape and colors are on the right.](assets/img/screenshot-studio.png)](https://jdc724.github.io/gradient-studio/)
 
 ## What it does
 
@@ -21,15 +23,15 @@ Design gradients and export CSS, with a check that text on them stays readable.
 | --- | --- |
 | ![A sunset gradient with black text. A striped line under the color bar marks where the text is too faint, and a button offers to adjust the colors.](assets/img/screenshot-contrast.png) | ![The gallery, with gradients sorted by the text color that stays readable on them](assets/img/screenshot-gallery.png) |
 
-## Run it
+## Use it
 
-You need [Node.js](https://nodejs.org/) 20 or later.
+**As it is:** open the [live site](https://jdc724.github.io/gradient-studio/). There is nothing to install.
 
-```sh
-npm start          # http://127.0.0.1:8080/
-```
+**On your own site:** fork this repository, then
 
-There is nothing to install for that. To put it online, copy the files to any web server, or turn on GitHub Pages for the `main` branch. If the address isn't the one in [`site.json`](site.json), change it there and run `npm run build`. You can also replace or remove the `connect` message in that file.
+1. put your site address in [`site.json`](site.json), and replace or remove the `connect` message there;
+2. run `npm install` and `npm run build`, then commit;
+3. turn on GitHub Pages for the `main` branch, or copy the files to any web server.
 
 ## The CSS it writes
 
@@ -48,6 +50,7 @@ The site is plain HTML, CSS and JavaScript with no framework. A small Node scrip
 
 ```sh
 npm install
+npm start          # http://127.0.0.1:8080/
 npm run build      # refresh generated pages after editing content
 npm run validate   # gallery contrast, CSS writing and reading, internal links
 npm test           # features, color accuracy and accessibility, in a real browser
