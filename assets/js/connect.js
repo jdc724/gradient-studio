@@ -12,7 +12,9 @@
     // Leave room at the end of the page so the box never covers the footer.
     const makeRoom = () => {
       const floating = getComputedStyle(box).position === 'fixed';
-      document.body.style.paddingBottom = floating && !box.hidden ? `${box.offsetHeight + 32}px` : '';
+      // Only needed where the box is at the bottom of the window.
+      const low = parseFloat(getComputedStyle(box).bottom) < 20;
+      document.body.style.paddingBottom = floating && low && !box.hidden ? `${box.offsetHeight + 32}px` : '';
     };
     box.hidden = false;
     makeRoom();

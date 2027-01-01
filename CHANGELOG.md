@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 (2027-01-01)
+
+- The LinkedIn invitation pops up in the studio again, in the corner of the preview
+
 ## 2.0.1 (2027-01-01)
 
 - Fixed an empty heading and other items reported by WAVE

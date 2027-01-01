@@ -1024,13 +1024,6 @@ form {
 .toast:empty {
   padding: 0;
 }
-/* the invitation would cover controls in the studio, so there it sits under them */
-.app .connect {
-  position: relative;
-  inset: auto;
-  margin: 0 clamp(16px, 2.5vw, 32px) 40px;
-}
-
 /* phones, small windows and high zoom: one column, with the preview kept in sight */
 @media (max-width: 1099px), (max-height: 599px) {
   .app header {
@@ -1144,37 +1137,41 @@ form {
   right: 16px;
   bottom: 16px;
   z-index: 5;
-  width: min(400px, calc(100vw - 32px));
+  width: max-content;
+  max-width: calc(100vw - 32px);
   display: flex;
   gap: 16px;
-  align-items: flex-start;
-  padding: 18px 52px 18px 18px;
+  align-items: center;
+  padding: 16px 56px 16px 16px;
   background: var(--bg);
   border: 1px solid var(--edge);
   border-radius: 14px;
-  box-shadow: 0 10px 30px #0003;
-  line-height: 1.4;
-  animation: connect-in 0.4s ease-out;
+  box-shadow: 0 10px 30px #0004;
+  line-height: 1.35;
+  animation: connect-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s backwards;
 }
 @keyframes connect-in {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px);
   }
 }
 .connect img {
   flex: none;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
 }
-.connect p + p {
-  margin-top: 4px;
+.connect strong {
+  display: block;
+  font-size: 18px;
 }
 .connect a {
   display: inline-flex;
   gap: 8px;
   align-items: center;
   min-height: 44px;
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 8px 20px;
   border-radius: 999px;
   background: #0a66c2;
@@ -1186,7 +1183,7 @@ form {
   background: #004182;
   text-decoration: underline;
 }
-.connect svg {
+.connect a svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -1203,8 +1200,22 @@ form {
   border: 0;
   background: none;
 }
+.connect button svg {
+  width: 16px;
+  height: 16px;
+}
 .connect button:hover {
   background: var(--soft);
+}
+.solo .connect {
+  display: none;
+}
+/* in the studio it sits in the corner of the preview, clear of the panel and the color bar */
+@media (min-width: 1100px) and (min-height: 600px) {
+  .app .connect {
+    right: calc(var(--panel) + 16px);
+    bottom: calc(var(--dock, 190px) + 16px);
+  }
 }
 /* short screens and high zoom: sit in the page instead of covering it */
 @media (max-height: 480px) {
@@ -1224,6 +1235,9 @@ form {
     gap: 12px;
     padding: 12px 48px 12px 12px;
     font-size: 15px;
+  }
+  .connect strong {
+    font-size: 16px;
   }
   .connect img {
     width: 52px;

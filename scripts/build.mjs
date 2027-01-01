@@ -52,8 +52,8 @@ const connect = (base) =>
   CONNECT
     ? `
 <aside class="connect" id="connect" aria-label="Connect with ${esc(CONNECT.name)}" hidden>
-<img src="${base}${CONNECT.photo}" alt="${esc(CONNECT.name)}" width="72" height="72">
-<div><p><strong>${esc(CONNECT.message)}</strong></p>
+<img src="${base}${CONNECT.photo}" alt="${esc(CONNECT.name)}" width="88" height="88">
+<div><p><strong>${esc(CONNECT.message)}</strong>${esc(CONNECT.name)}</p>
 <a href="${esc(CONNECT.url)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg>${esc(CONNECT.button)}<span class="vh"> with ${esc(CONNECT.name)} on LinkedIn (opens in a new tab)</span></a></div>
 <button type="button" id="connect-close"><span class="vh">Close this message</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
 </aside>

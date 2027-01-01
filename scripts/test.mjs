@@ -47,13 +47,13 @@ try {
   const focused = () => page.evaluate(() => document.activeElement.id);
   const tab = (name) => page.click(`#tab-${name}`);
   await page.goto(`${url}#use-mulberry`);
-  const inside = await page.evaluate(() => {
-    const [box, close] = ['connect', 'connect-close'].map((id) =>
-      document.getElementById(id).getBoundingClientRect(),
-    );
-    return close.top >= box.top && close.bottom <= box.bottom && box.top >= innerHeight;
+  const clear = await page.evaluate(() => {
+    const at = (id) => document.getElementById(id).getBoundingClientRect();
+    const [box, close, view] = ['connect', 'connect-close', 'view'].map(at);
+    const within = (a, b) => a.left >= b.left && a.right <= b.right && a.top >= b.top && a.bottom <= b.bottom;
+    return within(close, box) && within(box, view);
   });
-  assert.ok(inside, 'the invitation sits below the studio, with its close button in it');
+  assert.ok(clear, 'the invitation pops up inside the preview, clear of the controls');
   await page.focus('#connect-close');
   await page.keyboard.press('Enter');
   assert.ok(await page.isHidden('#connect'), 'the invitation closes from the keyboard');
@@ -396,6 +396,7 @@ try {
     }
     await look.goto('about:blank');
     await look.goto(`${url}#use-photo-fade`);
+    await look.click('#connect-close');
     await choose(look, 'input[name=type][value=radial]');
     await look.click('#tab-text');
     await choose(look, 'input[name=ink][value=own]');

@@ -1047,6 +1047,10 @@ on('view', 'dblclick', (e) => {
     whole(((e.clientY - box.top) / box.height) * 100),
   );
 });
+// The invitation sits just above the color bar, which changes height with the type of gradient.
+new ResizeObserver(() => document.body.style.setProperty('--dock', `${$('dock').offsetHeight}px`)).observe(
+  $('dock'),
+);
 new ResizeObserver(() => $('studio').hidden || drawView()).observe($('view'));
 
 on('png', 'click', () => {
